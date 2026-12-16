@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MALL — Tài khoản của tôi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ac: #B48327;
+            --ac2: #926619;
+            --gold: #EAB354;
+            --navy: #0F172A;
+            --navy2: #1E293B;
+            --ink: #0F172A;
+            --mut: #64748B;
+            --bd: #E5E2DC;
+            --surface: #FFFFFF;
+            --bg: #F8F7F4;
+            --e: cubic-bezier(.22, .8, .2, 1);
+            --smooth: cubic-bezier(.22, 1, .36, 1);
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --danger: #DC2626;
+            --ok: #16A34A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: none
+        }
+
+        html::-webkit-scrollbar {
+            display: none
+        }
+
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+            background: var(--bg);
+            min-height: 100dvh;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(900px 520px at 12% -8%, rgba(234, 179, 84, .14), transparent 62%),
+                radial-gradient(760px 460px at 92% 108%, rgba(15, 23, 42, .10), transparent 60%);
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 1px solid var(--bd);
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 10px;
+            padding: 9px 18px;
+            font-size: .84rem;
+            font-weight: 600;
+            transition: transform .18s var(--e), background-color .2s, border-color .2s, color .2s, box-shadow .2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            user-select: none;
+        }
+
+        button:hover {
+            border-color: var(--navy);
+            color: var(--navy)
+        }
+
+        button:active {
+            transform: scale(.97)
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none
+        }
+
+        .pri {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff
+        }
+
+        .pri:hover:not(:disabled) {
+            background: var(--navy2);
+            border-color: var(--navy2);
+            color: #fff;
+            box-shadow: 0 8px 20px -8px rgba(15, 23, 42, .45)
+        }
+
+        .danger {
+            background: #fff;
+            border-color: #FECACA;
+            color: var(--danger)
+        }
+
+        .danger:hover:not(:disabled) {
+            background: #FEF2F2;
+            border-color: var(--danger);
+            color: var(--danger)
+        }
+
+        /* ===== HEADER PILL ===== */
+        .top {
+            position: fixed;
+            top: calc(14px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(95vw, 1340px);
+            height: 58px;
+            padding: 0 14px 0 22px;
+            z-index: 45;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(255, 255, 255, .16);
+            backdrop-filter: blur(10px) saturate(140%);
+            -webkit-backdrop-filter: blur(10px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, .45);
+            border-radius: 999px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, .78),
+                inset 0 -1px 2px rgba(180, 131, 39, .10),
+                0 14px 34px -12px rgba(15, 23, 42, .10);
+            transition: width .72s var(--smooth), padding .72s var(--smooth), box-shadow .72s var(--smooth), background-color .72s ease;
+        }
+
+        .top.island {
+            width: min(94vw, 490px);
+            padding: 0 10px 0 18px;
+            background: rgba(255, 255, 255, .28);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            color: var(--navy);
+            border: none;
+            background: none;
+            padding: 4px
+        }
+
+        .brand svg {
+            width: 84px;
+            height: 23px;
+            display: block
+        }
+
+        .brand .word {
+            fill: currentColor
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0
+        }
+
+        .top-note {
+            font-size: .78rem;
+            color: var(--mut);
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .top-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid var(--bd);
+            background: var(--navy);
+            color: var(--gold);
+            font-weight: 800;
+            font-size: .85rem;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .top-avatar:hover {
+            border-color: var(--ac);
+            transform: scale(1.05)
+        }
+
+        .top-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .top-avatar.hidden {
+            display: none
+        }
+
+        /* ===== SHELL ===== */
+        .shell {
+            position: relative;
+            z-index: 1;
+            width: min(95vw, 1340px);
+            margin: 0 auto;
+            padding: calc(14px + 58px + 30px) 0 48px;
+        }
+
+        /* ===== LOADING / AUTH GATE ===== */
+        .gate {
+            max-width: 480px;
+            margin: 40px auto;
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 20px;
+            padding: 34px 28px;
+            text-align: center;
+            box-shadow: 0 30px 70px -30px rgba(15, 23, 42, .25);
+        }
+
+        .gate h2 {
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .gate p {
+            font-size: .86rem;
+            color: var(--mut);
+            line-height: 1.6;
+            margin-bottom: 18px
+        }
+
+        /* ===== PROFILE HEADER ===== */
+        .profile-head {
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            border: 1px solid var(--bd);
+            background: var(--navy);
+            color: #fff;
+            padding: clamp(28px, 4vw, 42px);
+            margin-bottom: 22px;
+            box-shadow: 0 24px 60px -26px rgba(15, 23, 42, .35);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .profile-head::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                url('https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat,
+                linear-gradient(135deg, #0F172A, #1E293B);
+            filter: brightness(.5) saturate(110%);
+        }
+
+        .profile-head::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(120deg, rgba(15, 23, 42, .88) 0%, rgba(15, 23, 42, .55) 60%, rgba(15, 23, 42, .30) 100%);
+        }
+
+        .ph-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            width: 100%
+        }
+
+        .ph-avatar {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--navy2);
+            color: var(--gold);
+            display: grid;
+            place-items: center;
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 700;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, .85);
+            box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+        }
+
+        .ph-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .ph-info {
+            flex: 1;
+            min-width: 220px
+        }
+
+        .ph-info h1 {
+            font-family: var(--serif);
+            font-size: clamp(1.7rem, 3vw, 2.4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 4px;
+            color: #fff
+        }
+
+        .ph-info .mail {
+            font-size: .86rem;
+            color: #CBD5E1;
+            margin-bottom: 10px
+        }
+
+        .ph-badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .ph-badge {
+            font-size: .72rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .14);
+            color: #F8FAFC;
+            border: 1px solid rgba(255, 255, 255, .2)
+        }
+
+        .ph-badge.gold {
+            background: rgba(234, 179, 84, .22);
+            color: var(--gold);
+            border-color: rgba(234, 179, 84, .4)
+        }
+
+        .ph-badge.ok {
+            background: rgba(22, 163, 74, .22);
+            color: #86EFAC;
+            border-color: rgba(22, 163, 74, .4)
+        }
+
+        .ph-badge.warn {
+            background: rgba(220, 38, 38, .22);
+            color: #FCA5A5;
+            border-color: rgba(220, 38, 38, .4)
+        }
+
+        .ph-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .ph-actions button {
+            background: rgba(255, 255, 255, .12);
+            border-color: rgba(255, 255, 255, .28);
+            color: #fff
+        }
+
+        .ph-actions button:hover {
+            background: rgba(255, 255, 255, .22);
+            border-color: #fff;
+            color: #fff
+        }
+
+        .ph-actions .pri {
+            background: var(--ac);
+            border-color: var(--ac);
+            color: #fff
+        }
+
+        .ph-actions .pri:hover {
+            background: var(--ac2);
+            border-color: var(--ac2);
+            color: #fff
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 10px 26px -18px rgba(15, 23, 42, .12);
+        }
+
+        .stat b {
+            display: block;
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.1;
+            margin-bottom: 4px
+        }
+
+        .stat span {
+            font-size: .76rem;
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        .stat.gold b {
+            color: var(--ac2)
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            background: #F3F0E8;
+            border-radius: 14px;
+            padding: 5px;
+            margin-bottom: 22px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none
+        }
+
+        .tabs button {
+            flex: 1;
+            min-width: 120px;
+            border: none;
+            background: transparent;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: .84rem;
+            font-weight: 700;
+            color: var(--mut);
+            white-space: nowrap;
+        }
+
+        .tabs button:hover {
+            border-color: transparent;
+            color: var(--navy)
+        }
+
+        .tabs button.on {
+            background: var(--navy);
+            color: #fff;
+            box-shadow: 0 4px 12px -4px rgba(15, 23, 42, .4)
+        }
+
+        .tabs button.on:hover {
+            color: #fff
+        }
+
+        /* ===== PANEL ===== */
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            padding: clamp(20px, 3vw, 30px);
+            box-shadow: 0 14px 34px -22px rgba(15, 23, 42, .12);
+            animation: rise .4s var(--smooth) both;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(12px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .panel h2 {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .panel .sub {
+            font-size: .84rem;
+            color: var(--mut);
+            margin-bottom: 20px
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--bd)
+        }
+
+        .panel-head h2 {
+            margin-bottom: 0
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        /* ===== INFO GRID ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px
+        }
+
+        .info-item {
+            background: #FAF9F6;
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 14px 16px
+        }
+
+        .info-item label {
+            display: block;
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--mut);
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .info-item b {
+            font-size: .9rem;
+            font-weight: 600;
+            color: var(--ink);
+            word-break: break-word
+        }
+
+        .info-item .muted {
+            color: var(--mut);
+            font-weight: 500;
+            font-style: italic
+        }
+
+        /* ===== CART LIST ===== */
+        .cart-list {
+            display: grid;
+            gap: 10px
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .ci-thumb {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            background: #F3F1ED;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            font-size: 26px;
+        }
+
+        .ci-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .ci-info {
+            flex: 1;
+            min-width: 0
+        }
+
+        .ci-info b {
+            display: block;
+            font-size: .88rem;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .ci-info small {
+            font-size: .76rem;
+            color: var(--mut)
+        }
+
+        .ci-qty {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+        .ci-qty button {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border-radius: 8px;
+            font-size: .9rem
+        }
+
+        .ci-qty b {
+            min-width: 22px;
+            text-align: center;
+            font-size: .86rem
+        }
+
+        .ci-price {
+            font-size: .9rem;
+            font-weight: 800;
+            color: var(--navy);
+            min-width: 88px;
+            text-align: right
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed #CBD5E1;
+        }
+
+        .cart-total span {
+            font-size: .88rem;
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        .cart-total b {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--ac2)
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 44px 20px;
+            color: var(--mut);
+        }
+
+        .empty-state .ico {
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            display: block
+        }
+
+        .empty-state b {
+            display: block;
+            font-size: 1rem;
+            color: var(--ink);
+            margin-bottom: 6px
+        }
+
+        .empty-state p {
+            font-size: .84rem;
+            line-height: 1.55;
+            margin-bottom: 16px
+        }
+
+        /* ===== ORDERS ===== */
+        .order-card {
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            background: #fff;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .order-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 14px 16px;
+            background: #FAF9F6;
+            border-bottom: 1px solid var(--bd);
+        }
+
+        .order-head .code {
+            font-size: .86rem;
+            font-weight: 800;
+            color: var(--navy)
+        }
+
+        .order-head .date {
+            font-size: .76rem;
+            color: var(--mut)
+        }
+
+        .order-status {
+            font-size: .72rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 8px;
+            background: #FAF6EE;
+            color: var(--ac2);
+            border: 1px solid #EFE5D1;
+        }
+
+        .order-status.done {
+            background: #F0FDF4;
+            color: var(--ok);
+            border-color: #BBF7D0
+        }
+
+        .order-status.cancel {
+            background: #FEF2F2;
+            color: var(--danger);
+            border-color: #FECACA
+        }
+
+        .order-items {
+            padding: 6px 16px
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #F1EFEA;
+        }
+
+        .order-item:last-child {
+            border-bottom: none
+        }
+
+        .oi-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 9px;
+            background: #F3F1ED;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            flex-shrink: 0
+        }
+
+        .oi-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .oi-info {
+            flex: 1;
+            min-width: 0
+        }
+
+        .oi-info b {
+            display: block;
+            font-size: .84rem;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .oi-info small {
+            font-size: .74rem;
+            color: var(--mut)
+        }
+
+        .oi-price {
+            font-size: .84rem;
+            font-weight: 700;
+            color: var(--navy)
+        }
+
+        .order-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px 16px;
+            border-top: 1px solid var(--bd);
+            background: #FAF9F6;
+        }
+
+        .order-foot .sum {
+            font-size: .86rem;
+            color: var(--mut)
+        }
+
+        .order-foot .sum b {
+            color: var(--ac2);
+            font-size: 1rem;
+            font-weight: 800;
+            margin-left: 6px
+        }
+
+        /* ===== FORMS ===== */
+        .field {
+            margin-bottom: 14px
+        }
+
+        .field label {
+            display: block;
+            font-size: .76rem;
+            font-weight: 700;
+            color: var(--mut);
+            margin-bottom: 5px
+        }
+
+        .field .wrap {
+            position: relative
+        }
+
+        .field input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font: inherit;
+            font-size: .9rem;
+            color: var(--ink);
+            background: #fff;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .field input:focus {
+            border-color: var(--ac);
+            box-shadow: 0 0 0 3px rgba(180, 131, 39, .14)
+        }
+
+        .field input.err {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, .10)
+        }
+
+        .field .eye {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: var(--mut);
+            border-radius: 8px;
+            font-size: .95rem;
+        }
+
+        .field .eye:hover {
+            color: var(--navy);
+            background: #F3F0E8
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px
+        }
+
+        .form-actions button {
+            padding: 11px 22px
+        }
+
+        .msg {
+            padding: 10px 13px;
+            border-radius: 10px;
+            font-size: .8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: none;
+            line-height: 1.45
+        }
+
+        .msg.show {
+            display: block;
+            animation: rise .3s var(--smooth) both
+        }
+
+        .msg.error {
+            background: #FEF2F2;
+            color: var(--danger);
+            border: 1px solid #FECACA
+        }
+
+        .msg.ok {
+            background: #F0FDF4;
+            color: var(--ok);
+            border: 1px solid #BBF7D0
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            margin-top: 48px;
+            background: var(--navy);
+            color: #F8FAFC;
+            border-radius: 18px;
+            padding: 34px clamp(24px, 4vw, 48px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            box-shadow: 0 20px 48px -20px rgba(15, 23, 42, .35);
+        }
+
+        .footer .ft-copy {
+            font-size: .78rem;
+            color: #94A3B8
+        }
+
+        .footer .ft-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap
+        }
+
+        .footer .ft-links button {
+            border: none;
+            background: none;
+            padding: 2px 0;
+            color: #E2E8F0;
+            font-size: .82rem;
+            font-weight: 500
+        }
+
+        .footer .ft-links button:hover {
+            color: var(--gold);
+            border-color: transparent
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:720px) {
+
+            .info-grid,
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .profile-head {
+                padding: 24px
+            }
+
+            .ph-avatar {
+                width: 72px;
+                height: 72px;
+                font-size: 1.6rem
+            }
+
+            .top {
+                padding: 0 10px 0 16px
+            }
+
+            .top-note {
+                display: none
+            }
+
+            .brand svg {
+                width: 64px;
+                height: 18px
+            }
+
+            .ci-price {
+                min-width: 70px;
+                font-size: .82rem
+            }
+        }
+
+        @media(max-width:520px) {
+            .stats {
+                grid-template-columns: 1fr
+            }
+
+            .cart-item {
+                flex-wrap: wrap
+            }
+
+            .ci-price {
+                width: 100%;
+                text-align: right
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="top" id="topHeader">
+        <button type="button" class="brand" data-go="home" aria-label="MALL">
+            <svg viewBox="0 0 376 100">
+                <path class="word"
+                    d="M10 90V10H34L58 54L82 10H106V90H84V44L62 82H54L32 44V90ZM118 90L150 10H174L206 90H182L176 73H148L142 90ZM154 55H170L162 32ZM218 10H241V70H286V90H218ZM298 10H321V70H366V90H298Z" />
+            </svg>
+        </button>
+        <div class="top-right">
+            <span class="top-note" id="topNote">Đang tải...</span>
+            <button type="button" class="top-avatar hidden" id="topAvatar" aria-label="Tài khoản">?</button>
+        </div>
+    </header>
+
+    <main class="shell" id="app">
+
+        <!-- Loading -->
+        <div id="gateLoading" class="gate">
+            <h2>Đang tải tài khoản...</h2>
+            <p>Vui lòng chờ trong giây lát.</p>
+        </div>
+
+        <!-- Chưa đăng nhập -->
+        <div id="gateLogin" class="gate hidden">
+            <h2>Bạn chưa đăng nhập</h2>
+            <p>Đăng nhập để xem thông tin tài khoản, giỏ hàng và đơn hàng đã mua của bạn.</p>
+            <button type="button" class="pri" id="btnGoLogin">Đi đến đăng nhập</button>
+        </div>
+
+        <!-- Profile -->
+        <div id="profileRoot" class="hidden">
+
+            <!-- Hero -->
+            <section class="profile-head">
+                <div class="ph-inner">
+                    <div class="ph-avatar" id="phAvatar">?</div>
+                    <div class="ph-info">
+                        <h1 id="phName">—</h1>
+                        <div class="mail" id="phEmail">—</div>
+                        <div class="ph-badges" id="phBadges"></div>
+                    </div>
+                    <div class="ph-actions">
+                        <button type="button" id="btnVerifyTop" class="hidden">Gửi email xác minh</button>
+                        <button type="button" class="pri" id="btnLogoutTop">Đăng xuất</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="stat"><b id="stCart">0</b><span>Sản phẩm trong giỏ</span></div>
+                <div class="stat"><b id="stOrders">0</b><span>Đơn hàng đã mua</span></div>
+                <div class="stat gold"><b id="stSpent">0đ</b><span>Tổng chi tiêu</span></div>
+                <div class="stat"><b id="stPoints">0</b><span>Điểm tích lũy</span></div>
+            </section>
+
+            <!-- Tabs -->
+            <nav class="tabs" id="tabs">
+                <button type="button" class="on" data-tab="overview">Tổng quan</button>
+                <button type="button" data-tab="cart">Giỏ hàng</button>
+                <button type="button" data-tab="orders">Đơn hàng</button>
+                <button type="button" data-tab="security">Bảo mật</button>
+            </nav>
+
+            <!-- ===== TAB: TỔNG QUAN ===== -->
+            <section class="panel" id="tab-overview">
+                <div class="panel-head">
+                    <h2>Thông tin tài khoản</h2>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item"><label>Họ và tên</label><b id="ovName">—</b></div>
+                    <div class="info-item"><label>Email</label><b id="ovEmail">—</b></div>
+                    <div class="info-item"><label>Phương thức đăng nhập</label><b id="ovProvider">—</b></div>
+                    <div class="info-item"><label>Trạng thái email</label><b id="ovVerify">—</b></div>
+                    <div class="info-item"><label>UID</label><b id="ovUid">—</b></div>
+                    <div class="info-item"><label>Thành viên từ</label><b id="ovCreated">—</b></div>
+                    <div class="info-item"><label>Lần đăng nhập gần nhất</label><b id="ovLast">—</b></div>
+                    <div class="info-item"><label>Điểm tích lũy</label><b id="ovPoints">—</b></div>
+                </div>
+            </section>
+
+            <!-- ===== TAB: GIỎ HÀNG ===== -->
+            <section class="panel hidden" id="tab-cart">
+                <div class="panel-head">
+                    <div>
+                        <h2>Giỏ hàng của bạn</h2>
+                        <p class="sub" style="margin-bottom:0">Sản phẩm đang chờ thanh toán.</p>
+                    </div>
+                    <button type="button" id="btnClearCart" class="danger">Xóa giỏ hàng</button>
+                </div>
+                <div id="cartArea"></div>
+            </section>
+
+            <!-- ===== TAB: ĐƠN HÀNG ===== -->
+            <section class="panel hidden" id="tab-orders">
+                <div class="panel-head">
+                    <div>
+                        <h2>Đơn hàng đã mua</h2>
+                        <p class="sub" style="margin-bottom:0">Lịch sử các đơn hàng đã đặt tại MALL.</p>
+                    </div>
+                    <button type="button" id="btnRefreshOrders">Làm mới</button>
+                </div>
+                <div id="ordersArea"></div>
+            </section>
+
+            <!-- ===== TAB: BẢO MẬT ===== -->
+            <section class="panel hidden" id="tab-security">
+                <div class="panel-head">
+                    <h2>Bảo mật tài khoản</h2>
+                </div>
+
+                <div id="msgPass" class="msg"></div>
+                <form id="formChangePass" style="max-width:520px">
+                    <div class="field">
+                        <label>Mật khẩu hiện tại</label>
+                        <div class="wrap">
+                            <input type="password" id="curPass" placeholder="••••••••" required
+                                autocomplete="current-password">
+                            <button type="button" class="eye" data-eye="curPass">👁</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Mật khẩu mới (tối thiểu 6 ký tự)</label>
+                        <div class="wrap">
+                            <input type="password" id="newPass" placeholder="••••••••" required minlength="6"
+                                autocomplete="new-password">
+                            <button type="button" class="eye" data-eye="newPass">👁</button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Xác nhận mật khẩu mới</label>
+                        <div class="wrap">
+                            <input type="password" id="newPass2" placeholder="••••••••" required
+                                autocomplete="new-password">
+                            <button type="button" class="eye" data-eye="newPass2">👁</button>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="pri" id="btnChangePass">Cập nhật mật khẩu</button>
+                    </div>
+                </form>
+
+                <hr style="border:none;border-top:1px solid var(--bd);margin:28px 0">
+
+                <div style="max-width:520px">
+                    <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px">Xác minh email</h3>
+                    <p style="font-size:.84rem;color:var(--mut);line-height:1.55;margin-bottom:14px" id="verifyHint">
+                        Gửi email xác minh đến địa chỉ của bạn để bảo vệ tài khoản.
+                    </p>
+                    <button type="button" id="btnVerify" class="hidden">Gửi email xác minh</button>
+                </div>
+
+                <hr style="border:none;border-top:1px solid var(--bd);margin:28px 0">
+
+                <div style="max-width:520px">
+                    <h3 style="font-size:1rem;font-weight:700;margin-bottom:6px;color:var(--danger)">Đăng xuất khỏi
+                        thiết bị</h3>
+                    <p style="font-size:.84rem;color:var(--mut);line-height:1.55;margin-bottom:14px">
+                        Kết thúc phiên đăng nhập hiện tại trên trình duyệt này.
+                    </p>
+                    <button type="button" class="danger" id="btnLogout">Đăng xuất</button>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="ft-links">
+            <button type="button" data-go="home">Trang chủ</button>
+            <button type="button">Sản phẩm</button>
+            <button type="button">Giới thiệu</button>
+            <button type="button">Liên hệ</button>
+        </div>
+        <div class="ft-copy">© 2026 MALL. Bảo lưu mọi quyền.</div>
+    </footer>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast"
+        style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:.82rem;opacity:0;pointer-events:none;transition:.25s;z-index:99">
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signOut,
+            sendEmailVerification,
+            updatePassword,
+            EmailAuthProvider,
+            reauthenticateWithCredential
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYFn-as8A7fUa3cBf2O2BEvyDe5FeMEkE",
+            authDomain: "no-ad-ytb-premium.firebaseapp.com",
+            projectId: "no-ad-ytb-premium",
+            storageBucket: "no-ad-ytb-premium.firebasestorage.app",
+            messagingSenderId: "596118335749",
+            appId: "1:596118335749:web:3493cfa9d554b7260c076c",
+            measurementUnits: "G-WLYYVSELEN"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        /* ---------- Helpers ---------- */
+        const $ = s => document.querySelector(s);
+        const show = (el, on) => el.classList.toggle('hidden', !on);
+        const money = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const isImg = v => /\.(png|jpe?g|webp|gif|svg)|^(https?:|data:)/i.test(String(v || '').trim());
+        const media = (v, fb = '📦') => isImg(v)
+            ? `<img src="${esc(v)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(fb)}'))">`
+            : esc(v || fb);
+
+        let toastTimer;
+        const toast = msg => {
+            const t = $('#toast'); t.textContent = msg; t.style.opacity = 1;
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.opacity = 0, 2200);
+        };
+
+        const viError = code => ({
+            'auth/wrong-password': 'Mật khẩu hiện tại không đúng.',
+            'auth/invalid-credential': 'Thông tin đăng nhập không đúng.',
+            'auth/weak-password': 'Mật khẩu mới quá yếu (tối thiểu 6 ký tự).',
+            'auth/requires-recent-login': 'Phiên đăng nhập đã cũ. Vui lòng đăng xuất và đăng nhập lại.',
+            'auth/too-many-requests': 'Bạn thử quá nhiều lần. Vui lòng đợi vài phút.',
+            'auth/network-request-failed': 'Lỗi mạng. Kiểm tra kết nối và thử lại.',
+            'auth/user-not-found': 'Không tìm thấy tài khoản.',
+            'auth/email-already-in-use': 'Email đã được sử dụng.'
+        }[code] || 'Đã xảy ra lỗi. Vui lòng thử lại.');
+
+        /* ---------- Header island ---------- */
+        const topHeader = $('#topHeader');
+        let isIsland = false;
+        window.addEventListener('scroll', () => {
+            const should = window.scrollY > 24;
+            if (should !== isIsland) {
+                isIsland = should;
+                topHeader.classList.toggle('island', isIsland);
+            }
+        }, { passive: true });
+
+        /* ---------- Hiện/ẩn mật khẩu ---------- */
+        document.querySelectorAll('.eye').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.eye);
+                const isPass = input.type === 'password';
+                input.type = isPass ? 'text' : 'password';
+                btn.textContent = isPass ? '🙈' : '👁';
+            });
+        });
+
+        /* ---------- Tabs ---------- */
+        const tabPanels = {
+            overview: $('#tab-overview'),
+            cart: $('#tab-cart'),
+            orders: $('#tab-orders'),
+            security: $('#tab-security')
+        };
+        function goTab(name) {
+            Object.entries(tabPanels).forEach(([k, el]) => show(el, k === name));
+            document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        $('#tabs').addEventListener('click', e => {
+            const btn = e.target.closest('[data-tab]');
+            if (btn) goTab(btn.dataset.tab);
+        });
+
+        /* ---------- Dữ liệu local ---------- */
+        const CART_KEY = 'vault_cart_v2';
+        const ORDER_KEY = 'mall_orders_v1';
+
+        const readCart = () => {
+            try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+            catch { return []; }
+        };
+        const writeCart = list => localStorage.setItem(CART_KEY, JSON.stringify(list));
+
+        const readOrders = () => {
+            try { return JSON.parse(localStorage.getItem(ORDER_KEY) || '[]'); }
+            catch { return []; }
+        };
+
+        /* Tìm sản phẩm từ MALL_DATA nếu có (trang chính định nghĩa window.MALL_DATA) */
+        function findProduct(id) {
+            const data = window.MALL_DATA;
+            if (!data?.categories) return null;
+            for (const c of data.categories) {
+                for (const p of (c.products || [])) {
+                    if (p.id === id) return { ...p, catName: c.name, floor: c.floor };
+                }
+            }
+            return null;
+        }
+
+        /* ---------- Hiển thị ---------- */
+        function renderBadges(user) {
+            const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
+            const provider = user.providerData?.[0]?.providerId;
+            const badges = [];
+            if (user.emailVerified) badges.push('<span class="ph-badge ok">Email đã xác minh</span>');
+            else badges.push('<span class="ph-badge warn">Email chưa xác minh</span>');
+            if (provider === 'google.com') badges.push('<span class="ph-badge">Google</span>');
+            else badges.push('<span class="ph-badge">Email / Mật khẩu</span>');
+            if (user.metadata?.creationTime) {
+                const d = new Date(user.metadata.creationTime);
+                badges.push(`<span class="ph-badge gold">Thành viên từ ${d.toLocaleDateString('vi-VN')}</span>`);
+            }
+            $('#phBadges').innerHTML = badges.join('');
+        }
+
+        function renderOverview(user) {
+            const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
+            $('#ovName').textContent = name;
+            $('#ovEmail').textContent = user.email || '—';
+
+            const provider = user.providerData?.[0]?.providerId;
+            $('#ovProvider').textContent = provider === 'google.com' ? 'Google' : 'Email / Mật khẩu';
+            $('#ovVerify').textContent = user.emailVerified ? 'Đã xác minh' : 'Chưa xác minh';
+            $('#ovUid').textContent = user.uid;
+            $('#ovCreated').textContent = user.metadata?.creationTime
+                ? new Date(user.metadata.creationTime).toLocaleString('vi-VN') : '—';
+            $('#ovLast').textContent = user.metadata?.lastSignInTime
+                ? new Date(user.metadata.lastSignInTime).toLocaleString('vi-VN') : '—';
+
+            const orders = readOrders();
+            const spent = orders.reduce((s, o) => s + (o.total || 0), 0);
+            const points = Math.floor(spent / 100000); // 1 điểm / 100.000đ
+            $('#ovPoints').textContent = points.toLocaleString('vi-VN') + ' điểm';
+        }
+
+        function renderStats(user) {
+            const cart = readCart();
+            const count = cart.reduce((s, x) => s + (x.n || 0), 0);
+            const orders = readOrders();
+            const spent = orders.reduce((s, o) => s + (o.total || 0), 0);
+            const points = Math.floor(spent / 100000);
+
+            $('#stCart').textContent = count;
+            $('#stOrders').textContent = orders.length;
+            $('#stSpent').textContent = money(spent);
+            $('#stPoints').textContent = points.toLocaleString('vi-VN');
+        }
+
+        /* ---------- Giỏ hàng ---------- */
+        function renderCart() {
+            const cart = readCart();
+            const area = $('#cartArea');
+
+            if (!cart.length) {
+                area.innerHTML = `
+      <div class="empty-state">
+        <span class="ico">🛒</span>
+        <b>Giỏ hàng đang trống</b>
+        <p>Khám phá sản phẩm và thêm vào giỏ để mua sắm ngay.</p>
+        <button type="button" class="pri" data-go="home">Khám phá sản phẩm</button>
+      </div>`;
+                return;
+            }
+
+            const items = cart.map(x => {
+                const p = findProduct(x.id);
+                return {
+                    id: x.id,
+                    n: x.n,
+                    name: p?.name || x.name || x.id,
+                    price: p?.price || x.price || 0,
+                    img: p?.img || p?.icon || x.img || '📦',
+                    icon: p?.icon || '📦'
+                };
+            });
+
+            const total = items.reduce((s, x) => s + x.price * x.n, 0);
+
+            area.innerHTML = `
+    <div class="cart-list">
+      ${items.map(p => `
+        <div class="cart-item">
+          <span class="ci-thumb">${media(p.img, p.icon)}</span>
+          <div class="ci-info">
+            <b>${esc(p.name)}</b>
+            <small>${money(p.price)} / sản phẩm</small>
+          </div>
+          <div class="ci-qty">
+            <button type="button" data-q="${esc(p.id)}:-1">−</button>
+            <b>${p.n}</b>
+            <button type="button" data-q="${esc(p.id)}:1">+</button>
+          </div>
+          <div class="ci-price">${money(p.price * p.n)}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="cart-total">
+      <span>Tổng cộng</span>
+      <b>${money(total)}</b>
+    </div>
+    <div class="form-actions" style="margin-top:16px">
+      <button type="button" class="pri" id="btnCheckoutCart">Đi đến thanh toán</button>
+    </div>
+  `;
+
+            // sự kiện
+            area.querySelectorAll('[data-q]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const [id, d] = btn.dataset.q.split(':');
+                    const delta = Number(d);
+                    const cartNow = readCart();
+                    const item = cartNow.find(x => x.id === id);
+                    if (!item) return;
+                    item.n += delta;
+                    const next = cartNow.filter(x => x.n > 0);
+                    writeCart(next);
+                    renderCart();
+                    renderStats(auth.currentUser);
+                });
+            });
+
+            const checkoutBtn = area.querySelector('#btnCheckoutCart');
+            if (checkoutBtn) checkoutBtn.addEventListener('click', () => {
+                toast('Chuyển đến trang thanh toán...');
+                // Nếu bạn có trang checkout riêng, đổi URL bên dưới:
+                // window.location.href = '../checkout/index.html';
+            });
+        }
+
+        /* ---------- Đơn hàng ---------- */
+        function renderOrders() {
+            const orders = readOrders();
+            const area = $('#ordersArea');
+
+            if (!orders.length) {
+                area.innerHTML = `
+      <div class="empty-state">
+        <span class="ico">📦</span>
+        <b>Chưa có đơn hàng nào</b>
+        <p>Các đơn hàng bạn đã đặt tại MALL sẽ xuất hiện ở đây.</p>
+        <button type="button" class="pri" data-go="home">Mua sắm ngay</button>
+      </div>`;
+                return;
+            }
+
+            area.innerHTML = orders.map(o => {
+                const items = (o.items || []).map(it => {
+                    const p = findProduct(it.id);
+                    return {
+                        ...it,
+                        name: p?.name || it.name || it.id,
+                        price: p?.price || it.price || 0,
+                        img: p?.img || p?.icon || it.img || '📦',
+                        icon: p?.icon || '📦'
+                    };
+                });
+                const statusClass = o.status === 'done' ? 'done' : (o.status === 'cancel' ? 'cancel' : '');
+                const statusText = o.status === 'done' ? 'Hoàn thành'
+                    : o.status === 'cancel' ? 'Đã hủy'
+                        : 'Đang xử lý';
+
+                return `
+      <div class="order-card">
+        <div class="order-head">
+          <div>
+            <div class="code">#${esc(o.code || o.id || 'MALL')}</div>
+            <div class="date">${o.createdAt ? new Date(o.createdAt).toLocaleString('vi-VN') : '—'}</div>
+          </div>
+          <span class="order-status ${statusClass}">${statusText}</span>
+        </div>
+        <div class="order-items">
+          ${items.map(it => `
+            <div class="order-item">
+              <span class="oi-thumb">${media(it.img, it.icon)}</span>
+              <div class="oi-info">
+                <b>${esc(it.name)}</b>
+                <small>SL: ${it.n} × ${money(it.price)}</small>
+              </div>
+              <div class="oi-price">${money(it.price * it.n)}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="order-foot">
+          <div class="sum">Tổng thanh toán <b>${money(o.total || 0)}</b></div>
+          ${o.shipping ? `<div class="sum">Phí vận chuyển: ${o.shipping === 0 ? 'Miễn phí' : money(o.shipping)}</div>` : ''}
+        </div>
+      </div>
+    `;
+            }).join('');
+        }
+
+        /* ---------- Bảo mật ---------- */
+        $('#formChangePass').addEventListener('submit', async e => {
+            e.preventDefault();
+            const msg = $('#msgPass');
+            const cur = $('#curPass');
+            const np = $('#newPass');
+            const np2 = $('#newPass2');
+            const user = auth.currentUser;
+            if (!user) return;
+
+            msg.className = 'msg';
+
+            if (np.value.length < 6) {
+                msg.textContent = 'Mật khẩu mới phải tối thiểu 6 ký tự.';
+                msg.className = 'msg show error'; return;
+            }
+            if (np.value !== np2.value) {
+                msg.textContent = 'Mật khẩu xác nhận không khớp.';
+                msg.className = 'msg show error'; return;
+            }
+
+            const provider = user.providerData?.[0]?.providerId;
+            if (provider === 'google.com') {
+                msg.textContent = 'Tài khoản Google không đổi mật khẩu tại đây. Hãy quản lý trong tài khoản Google.';
+                msg.className = 'msg show error'; return;
+            }
+
+            const btn = $('#btnChangePass');
+            btn.disabled = true; btn.textContent = 'Đang cập nhật...';
+
+            try {
+                // Cần xác thực lại trước khi đổi mật khẩu
+                const cred = EmailAuthProvider.credential(user.email, cur.value);
+                await reauthenticateWithCredential(user, cred);
+                await updatePassword(user, np.value);
+
+                msg.textContent = 'Cập nhật mật khẩu thành công.';
+                msg.className = 'msg show ok';
+                cur.value = ''; np.value = ''; np2.value = '';
+            } catch (err) {
+                msg.textContent = viError(err.code);
+                msg.className = 'msg show error';
+            } finally {
+                btn.disabled = false; btn.textContent = 'Cập nhật mật khẩu';
+            }
+        });
+
+        /* ---------- Xác minh email ---------- */
+        async function resendVerify() {
+            const user = auth.currentUser;
+            if (!user) return;
+            try {
+                await sendEmailVerification(user);
+                toast('Đã gửi email xác minh. Kiểm tra hộp thư (cả Spam).');
+            } catch (err) {
+                toast(viError(err.code));
+            }
+        }
+        $('#btnVerify').addEventListener('click', resendVerify);
+        $('#btnVerifyTop').addEventListener('click', resendVerify);
+
+        /* ---------- Đăng xuất ---------- */
+        async function doLogout() {
+            await signOut(auth);
+            window.location.replace('../login/index.html');
+        }
+        $('#btnLogout').addEventListener('click', doLogout);
+        $('#btnLogoutTop').addEventListener('click', doLogout);
+
+        /* ---------- Nút điều hướng ---------- */
+        document.addEventListener('click', e => {
+            const go = e.target.closest('[data-go]');
+            if (go) {
+                // Trang chủ của bạn — đổi URL nếu cần
+                window.location.href = '../index.html';
+            }
+        });
+        $('#btnGoLogin').addEventListener('click', () => {
+            window.location.replace('../login/index.html');
+        });
+
+        /* ---------- Làm mới đơn hàng ---------- */
+        $('#btnRefreshOrders').addEventListener('click', () => {
+            renderOrders();
+            renderStats(auth.currentUser);
+            toast('Đã làm mới danh sách đơn hàng.');
+        });
+
+        /* ---------- Xóa giỏ ---------- */
+        $('#btnClearCart').addEventListener('click', () => {
+            if (!confirm('Bạn có chắc muốn xóa toàn bộ giỏ hàng?')) return;
+            writeCart([]);
+            renderCart();
+            renderStats(auth.currentUser);
+            toast('Đã xóa giỏ hàng.');
+        });
+
+        /* ---------- Lắng nghe auth ---------- */
+        function setHeaderUser(user) {
+            const topNote = $('#topNote');
+            const topAvatar = $('#topAvatar');
+            if (!user) {
+                topNote.textContent = 'Chưa đăng nhập';
+                topAvatar.classList.add('hidden');
+                topAvatar.onclick = null;
+                return;
+            }
+            const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
+            topNote.textContent = 'Xin chào, ' + name;
+            if (user.photoURL) topAvatar.innerHTML = `<img src="${user.photoURL}" alt="">`;
+            else topAvatar.textContent = name.charAt(0).toUpperCase();
+            topAvatar.classList.remove('hidden');
+            topAvatar.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderProfileUser(user) {
+            const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
+            $('#phName').textContent = name;
+            $('#phEmail').textContent = user.email || '—';
+
+            const av = $('#phAvatar');
+            if (user.photoURL) av.innerHTML = `<img src="${user.photoURL}" alt="">`;
+            else av.textContent = name.charAt(0).toUpperCase();
+
+            renderBadges(user);
+            renderOverview(user);
+            renderStats(user);
+
+            const provider = user.providerData?.[0]?.providerId;
+            const needVerify = !user.emailVerified && provider !== 'google.com';
+            show($('#btnVerifyTop'), needVerify);
+            show($('#btnVerify'), needVerify);
+
+            // Ẩn form đổi mật khẩu nếu là Google
+            const passForm = $('#formChangePass');
+            if (provider === 'google.com') {
+                passForm.style.opacity = .55;
+                passForm.style.pointerEvents = 'none';
+                $('#verifyHint').textContent = 'Tài khoản Google đã được xác minh sẵn.';
+            } else {
+                passForm.style.opacity = 1;
+                passForm.style.pointerEvents = 'auto';
+                $('#verifyHint').textContent = user.emailVerified
+                    ? 'Email của bạn đã được xác minh.'
+                    : 'Gửi email xác minh đến địa chỉ của bạn để bảo vệ tài khoản.';
+            }
+        }
+
+        onAuthStateChanged(auth, user => {
+            show($('#gateLoading'), false);
+            setHeaderUser(user);
+
+            if (!user) {
+                show($('#gateLogin'), true);
+                show($('#profileRoot'), false);
+                return;
+            }
+
+            show($('#gateLogin'), false);
+            show($('#profileRoot'), true);
+
+            renderProfileUser(user);
+            renderCart();
+            renderOrders();
+            goTab('overview');
+        });
+    </script>
+</body>
+
+</html>
