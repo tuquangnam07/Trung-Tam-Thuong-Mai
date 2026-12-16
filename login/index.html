@@ -38,7 +38,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .pri{background:var(--navy);border-color:var(--navy);color:#fff}
 .pri:hover:not(:disabled){background:var(--navy2);border-color:var(--navy2);color:#fff;box-shadow:0 8px 20px -8px rgba(15,23,42,.45)}
 
-/* ===== HEADER PILL (đồng bộ index) ===== */
+/* ===== HEADER PILL ===== */
 .top{
   position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
   width:min(95vw,1340px);height:58px;padding:0 14px 0 22px;z-index:45;
@@ -86,7 +86,6 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 }
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* Cột trái — thương hiệu */
 .auth-aside{
   position:relative;overflow:hidden;background:var(--navy);color:#fff;
   padding:clamp(34px,4.5vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:34px;
@@ -116,9 +115,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .aside-copy h2 span{color:var(--gold);font-style:italic}
 .aside-copy p{color:rgba(241,245,249,.9);font-size:.92rem;line-height:1.62;max-width:420px}
 .aside-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.aside-stat b{
-  display:block;font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--gold);line-height:1.1;
-}
+.aside-stat b{display:block;font-family:var(--serif);font-size:1.55rem;font-weight:700;color:var(--gold);line-height:1.1}
 .aside-stat span{font-size:.72rem;color:#CBD5E1;letter-spacing:.02em}
 .aside-foot{
   display:flex;align-items:center;gap:10px;font-size:.78rem;color:#94A3B8;
@@ -126,7 +123,6 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 }
 .aside-foot b{color:#E2E8F0;font-weight:600}
 
-/* Cột phải — form */
 .auth-panel{padding:clamp(28px,3.6vw,46px);display:flex;flex-direction:column;justify-content:center}
 .auth-panel h1{font-family:var(--serif);font-size:clamp(1.8rem,2.6vw,2.2rem);font-weight:700;line-height:1.1;margin-bottom:6px}
 .auth-panel .sub{font-size:.86rem;color:var(--mut);margin-bottom:22px}
@@ -173,7 +169,8 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--bd)}
 
 .legal{font-size:.74rem;color:var(--mut);line-height:1.55;margin-top:16px;text-align:center}
-.legal a{color:var(--ac2);font-weight:600;text-decoration:underline}
+.legal a{color:var(--ac2);font-weight:600;text-decoration:underline;cursor:pointer}
+.legal a:hover{color:var(--navy)}
 
 .hidden{display:none !important}
 
@@ -212,6 +209,35 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .footer .ft-links button{border:none;background:none;padding:2px 0;color:#E2E8F0;font-size:.82rem;font-weight:500}
 .footer .ft-links button:hover{color:var(--gold);border-color:transparent}
 
+/* ===== LEGAL MODAL (popup iframe) ===== */
+.legal-backdrop{
+  position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.55);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.legal-backdrop.open{opacity:1;pointer-events:auto}
+.legal-modal{
+  position:fixed;z-index:81;left:50%;top:50%;
+  transform:translate(-50%,-50%) scale(.96);
+  width:min(94vw,880px);height:min(86dvh,760px);
+  background:var(--surface);border:1px solid var(--bd);border-radius:20px;
+  box-shadow:0 40px 90px -24px rgba(15,23,42,.55);
+  display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--smooth);
+}
+.legal-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.legal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px;border-bottom:1px solid var(--bd);background:#FAF9F6;flex-shrink:0;
+}
+.legal-head b{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--ink)}
+.legal-close{
+  width:34px;height:34px;padding:0;border-radius:9px;border:1px solid var(--bd);
+  background:#fff;color:var(--ink);font-size:.9rem;
+}
+.legal-close:hover{border-color:var(--navy);color:var(--navy)}
+.legal-frame{flex:1;width:100%;border:none;background:#fff;display:block}
+
 /* ===== RESPONSIVE ===== */
 @media(max-width:1024px){
   .auth-wrap{grid-template-columns:1fr}
@@ -224,6 +250,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   .brand svg{width:64px;height:18px}
   .auth-panel{padding:24px 20px}
   .user-actions{grid-template-columns:1fr}
+  .legal-modal{width:96vw;height:88dvh;border-radius:16px}
 }
 </style>
 </head>
@@ -300,7 +327,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
           Đăng nhập bằng Google
         </button>
 
-        <p class="legal">Bằng cách đăng nhập, bạn đồng ý với <a href="#">Điều khoản</a> và <a href="#">Chính sách bảo mật</a> của MALL.</p>
+        <p class="legal">Bằng cách đăng nhập, bạn đồng ý với <a data-legal="dieu-khoan">Điều khoản</a> và <a data-legal="chinh-sach-bao-mat">Chính sách bảo mật</a> của MALL.</p>
       </section>
     </div>
   </div>
@@ -370,7 +397,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
           Đăng ký bằng Google
         </button>
 
-        <p class="legal">Bằng cách tạo tài khoản, bạn đồng ý với <a href="#">Điều khoản</a> và <a href="#">Chính sách bảo mật</a> của MALL.</p>
+        <p class="legal">Bằng cách tạo tài khoản, bạn đồng ý với <a data-legal="dieu-khoan">Điều khoản</a> và <a data-legal="chinh-sach-bao-mat">Chính sách bảo mật</a> của MALL.</p>
       </section>
     </div>
   </div>
@@ -443,6 +470,16 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none}
   <div class="ft-copy">© 2026 MALL. Bảo lưu mọi quyền.</div>
 </footer>
 
+<!-- ===== LEGAL MODAL ===== -->
+<div class="legal-backdrop" id="legalBackdrop"></div>
+<div class="legal-modal" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="legal-head">
+    <b id="legalTitle">Điều khoản</b>
+    <button type="button" class="legal-close" id="legalClose" aria-label="Đóng">✕</button>
+  </div>
+  <iframe class="legal-frame" id="legalFrame" title="Nội dung pháp lý" src="about:blank"></iframe>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
@@ -465,7 +502,7 @@ const firebaseConfig = {
   storageBucket: "no-ad-ytb-premium.firebasestorage.app",
   messagingSenderId: "596118335749",
   appId: "1:596118335749:web:3493cfa9d554b7260c076c",
-  measurementId: "G-WLYYVSELEN"
+  measurementUnits: "G-WLYYVSELEN"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -537,13 +574,50 @@ function viError(code){
   return map[code] || 'Đã xảy ra lỗi. Vui lòng thử lại.';
 }
 
-/* ---------- Validate cơ bản ---------- */
+/* ---------- Validate ---------- */
 const markErr = (input, on) => input.classList.toggle('err', on);
 function validateEmail(input){
   const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
   markErr(input, !ok);
   return ok;
 }
+
+/* ---------- LEGAL MODAL ---------- */
+const legalBackdrop = $('#legalBackdrop');
+const legalModal = $('#legalModal');
+const legalFrame = $('#legalFrame');
+const legalTitle = $('#legalTitle');
+
+const LEGAL_PAGES = {
+  'dieu-khoan': {url: '../dieu-khoan/index.html', title: 'Điều khoản'},
+  'chinh-sach-bao-mat': {url: '../chinh-sach-bao-mat/index.html', title: 'Chính sách bảo mật'}
+};
+
+function openLegal(key){
+  const page = LEGAL_PAGES[key];
+  if (!page) return;
+  legalTitle.textContent = page.title;
+  legalFrame.src = page.url;
+  legalBackdrop.classList.add('open');
+  legalModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLegal(){
+  legalBackdrop.classList.remove('open');
+  legalModal.classList.remove('open');
+  document.body.style.overflow = '';
+  // reset iframe sau khi animation xong để tránh nháy
+  setTimeout(() => { if (!legalModal.classList.contains('open')) legalFrame.src = 'about:blank'; }, 260);
+}
+
+document.querySelectorAll('[data-legal]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); openLegal(a.dataset.legal); });
+});
+legalBackdrop.addEventListener('click', closeLegal);
+$('#legalClose').addEventListener('click', closeLegal);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && legalModal.classList.contains('open')) closeLegal();
+});
 
 /* ---------- ĐĂNG NHẬP ---------- */
 $('#formLogin').addEventListener('submit', async e => {
@@ -560,6 +634,7 @@ $('#formLogin').addEventListener('submit', async e => {
   btn.disabled = true; btn.textContent = 'Đang đăng nhập...';
   try {
     await signInWithEmailAndPassword(auth, email.value.trim(), pass.value);
+    // onAuthStateChanged sẽ chuyển hướng
   } catch (err) {
     setMsg(msg, viError(err.code));
   } finally {
@@ -589,7 +664,6 @@ $('#formRegister').addEventListener('submit', async e => {
   try {
     const cred = await createUserWithEmailAndPassword(auth, email.value.trim(), pass.value);
     await updateProfile(cred.user, { displayName: name.value.trim() });
-    // gửi email xác minh (không chặn nếu lỗi)
     sendEmailVerification(cred.user).catch(() => {});
   } catch (err) {
     setMsg(msg, viError(err.code));
@@ -644,14 +718,13 @@ $('#btnVerifyEmail').addEventListener('click', async () => {
   if (!user) return;
   try {
     await sendEmailVerification(user);
-    const b = $('#userBadges');
-    b.insertAdjacentHTML('afterbegin', '<span class="badge ok">Đã gửi email xác minh</span>');
+    $('#userBadges').insertAdjacentHTML('afterbegin', '<span class="badge ok">Đã gửi email xác minh</span>');
   } catch (err) {
     alert(viError(err.code));
   }
 });
 
-/* ---------- CẬP NHẬT UI THEO TRẠNG THÁI ---------- */
+/* ---------- CẬP NHẬT UI ---------- */
 function renderUser(user){
   const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
   $('#userName').textContent = name;
@@ -675,11 +748,13 @@ function renderUser(user){
   }
   $('#userBadges').innerHTML = badges.join('');
 
-  // nút gửi xác minh chỉ hiện khi chưa xác minh & không phải google
   const verifyBtn = $('#btnVerifyEmail');
   const needVerify = !user.emailVerified && provider !== 'google.com';
   show(verifyBtn, needVerify);
 }
+
+/* ---------- CHUYỂN HƯỚNG SAU ĐĂNG NHẬP ---------- */
+const HOME_URL = '../trangchu/index.html';
 
 onAuthStateChanged(auth, user => {
   const topNote = $('#topNote');
@@ -694,7 +769,12 @@ onAuthStateChanged(auth, user => {
     topAvatar.onclick = () => goView('user');
 
     renderUser(user);
-    goView('user');
+
+    // Nếu đang ở trang đăng nhập (không phải view user) => chuyển về trang chủ
+    if (!views.user.classList.contains('hidden') === false) {
+      // luôn chuyển về trang chủ sau khi đăng nhập thành công
+      window.location.replace(HOME_URL);
+    }
   } else {
     topNote.textContent = 'Chưa đăng nhập';
     topAvatar.classList.add('hidden');
