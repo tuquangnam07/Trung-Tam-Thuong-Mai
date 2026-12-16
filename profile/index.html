@@ -146,7 +146,7 @@
         }
 
         .top.island {
-            width: min(94vw, 490px);
+            width: min(94vw, 680px);
             padding: 0 10px 0 18px;
             background: rgba(255, 255, 255, .28);
         }
@@ -158,7 +158,8 @@
             color: var(--navy);
             border: none;
             background: none;
-            padding: 4px
+            padding: 4px;
+            cursor: pointer;
         }
 
         .brand svg {
@@ -176,6 +177,28 @@
             align-items: center;
             gap: 8px;
             flex-shrink: 0
+        }
+
+        .top-home-btn {
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .72);
+            background: rgba(255, 255, 255, .38);
+            color: var(--ink);
+            font-size: .8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: background-color .25s, border-color .25s;
+        }
+
+        .top-home-btn:hover {
+            background: rgba(255, 255, 255, .94);
+            border-color: var(--ac);
+            color: var(--ac2);
         }
 
         .top-note {
@@ -251,6 +274,50 @@
             margin-bottom: 18px
         }
 
+        /* ===== SKELETON ===== */
+        .sk-card {
+            max-width: 480px;
+            margin: 40px auto;
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 20px;
+            padding: 34px 28px;
+            text-align: center;
+        }
+
+        .sk-avatar {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            background: linear-gradient(90deg, #F1EFEA 25%, #E8E4DC 50%, #F1EFEA 75%);
+            background-size: 200% 100%;
+            animation: sk 1.4s ease infinite;
+        }
+
+        .sk-line {
+            height: 14px;
+            border-radius: 6px;
+            margin: 10px auto;
+            background: linear-gradient(90deg, #F1EFEA 25%, #E8E4DC 50%, #F1EFEA 75%);
+            background-size: 200% 100%;
+            animation: sk 1.4s ease infinite;
+        }
+
+        .sk-line.short {
+            width: 60%;
+        }
+
+        @keyframes sk {
+            0% {
+                background-position: 200% 0
+            }
+
+            100% {
+                background-position: -200% 0
+            }
+        }
+
         /* ===== PROFILE HEADER ===== */
         .profile-head {
             position: relative;
@@ -297,11 +364,15 @@
             width: 100%
         }
 
+        .ph-avatar-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
         .ph-avatar {
             width: 92px;
             height: 92px;
             border-radius: 50%;
-            flex-shrink: 0;
             background: var(--navy2);
             color: var(--gold);
             display: grid;
@@ -318,6 +389,32 @@
             width: 100%;
             height: 100%;
             object-fit: cover
+        }
+
+        .ph-avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            background: var(--ac);
+            color: #fff;
+            font-size: .78rem;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
+            transition: background-color .2s, transform .2s;
+        }
+
+        .ph-avatar-edit:hover {
+            background: var(--ac2);
+            transform: scale(1.08);
+            border-color: #fff;
+            color: #fff;
         }
 
         .ph-info {
@@ -458,12 +555,12 @@
 
         .tabs button {
             flex: 1;
-            min-width: 120px;
+            min-width: 110px;
             border: none;
             background: transparent;
-            padding: 11px 16px;
+            padding: 11px 14px;
             border-radius: 10px;
-            font-size: .84rem;
+            font-size: .82rem;
             font-weight: 700;
             color: var(--mut);
             white-space: nowrap;
@@ -573,6 +670,148 @@
             color: var(--mut);
             font-weight: 500;
             font-style: italic
+        }
+
+        /* ===== ADDRESS LIST ===== */
+        .addr-list {
+            display: grid;
+            gap: 12px
+        }
+
+        .addr-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #fff;
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 16px 18px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .addr-card.default {
+            border-color: var(--ac);
+            box-shadow: 0 0 0 2px rgba(180, 131, 39, .18);
+        }
+
+        .addr-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #FAF6EE;
+            border: 1px solid #EFE5D1;
+            color: var(--ac2);
+            display: grid;
+            place-items: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .addr-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .addr-info b {
+            display: block;
+            font-size: .92rem;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .addr-info .addr-name {
+            font-weight: 800;
+            font-size: .95rem;
+            color: var(--navy);
+        }
+
+        .addr-info .addr-line {
+            font-size: .82rem;
+            color: var(--mut);
+            line-height: 1.5;
+        }
+
+        .addr-tag {
+            display: inline-block;
+            font-size: .68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #FAF6EE;
+            color: var(--ac2);
+            border: 1px solid #EFE5D1;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .addr-actions {
+            display: flex;
+            gap: 6px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .addr-actions button {
+            padding: 6px 12px;
+            font-size: .76rem;
+            border-radius: 8px;
+        }
+
+        /* ===== DEVICES / LOGIN HISTORY ===== */
+        .device-list {
+            display: grid;
+            gap: 12px
+        }
+
+        .device-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 14px 18px;
+        }
+
+        .device-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: #F3F1ED;
+            display: grid;
+            place-items: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .device-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .device-info b {
+            display: block;
+            font-size: .88rem;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .device-info small {
+            font-size: .76rem;
+            color: var(--mut);
+            display: block;
+            line-height: 1.5;
+        }
+
+        .device-current {
+            font-size: .68rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #F0FDF4;
+            color: var(--ok);
+            border: 1px solid #BBF7D0;
+            white-space: nowrap;
         }
 
         /* ===== CART LIST ===== */
@@ -854,7 +1093,8 @@
             position: relative
         }
 
-        .field input {
+        .field input,
+        .field textarea {
             width: 100%;
             padding: 11px 13px;
             border: 1px solid #CBD5E1;
@@ -867,7 +1107,14 @@
             transition: border-color .2s, box-shadow .2s;
         }
 
-        .field input:focus {
+        .field textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.5;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
             border-color: var(--ac);
             box-shadow: 0 0 0 3px rgba(180, 131, 39, .14)
         }
@@ -1007,12 +1254,27 @@
                 font-size: 1.6rem
             }
 
+            .ph-avatar-edit {
+                width: 26px;
+                height: 26px;
+                font-size: .7rem;
+            }
+
             .top {
                 padding: 0 10px 0 16px
             }
 
             .top-note {
                 display: none
+            }
+
+            .top-home-btn {
+                padding: 0 10px;
+                font-size: .76rem;
+            }
+
+            .top-home-btn span {
+                display: none;
             }
 
             .brand svg {
@@ -1039,6 +1301,15 @@
                 width: 100%;
                 text-align: right
             }
+
+            .addr-card {
+                flex-wrap: wrap
+            }
+
+            .addr-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
         }
     </style>
 </head>
@@ -1047,13 +1318,16 @@
 
     <!-- ===== HEADER ===== -->
     <header class="top" id="topHeader">
-        <button type="button" class="brand" data-go="home" aria-label="MALL">
+        <button type="button" class="brand" id="brandHome" aria-label="Về trang chủ MALL">
             <svg viewBox="0 0 376 100">
                 <path class="word"
                     d="M10 90V10H34L58 54L82 10H106V90H84V44L62 82H54L32 44V90ZM118 90L150 10H174L206 90H182L176 73H148L142 90ZM154 55H170L162 32ZM218 10H241V70H286V90H218ZM298 10H321V70H366V90H298Z" />
             </svg>
         </button>
         <div class="top-right">
+            <button type="button" class="top-home-btn" id="btnHomeTop" aria-label="Về trang chủ">
+                🏠 <span>Trang chủ</span>
+            </button>
             <span class="top-note" id="topNote">Đang tải...</span>
             <button type="button" class="top-avatar hidden" id="topAvatar" aria-label="Tài khoản">?</button>
         </div>
@@ -1061,10 +1335,11 @@
 
     <main class="shell" id="app">
 
-        <!-- Loading -->
-        <div id="gateLoading" class="gate">
-            <h2>Đang tải tài khoản...</h2>
-            <p>Vui lòng chờ trong giây lát.</p>
+        <!-- Loading skeleton -->
+        <div id="gateLoading" class="sk-card">
+            <div class="sk-avatar"></div>
+            <div class="sk-line"></div>
+            <div class="sk-line short"></div>
         </div>
 
         <!-- Chưa đăng nhập -->
@@ -1080,7 +1355,12 @@
             <!-- Hero -->
             <section class="profile-head">
                 <div class="ph-inner">
-                    <div class="ph-avatar" id="phAvatar">?</div>
+                    <div class="ph-avatar-wrap">
+                        <div class="ph-avatar" id="phAvatar">?</div>
+                        <button type="button" class="ph-avatar-edit" id="btnEditAvatar" title="Đổi ảnh đại diện"
+                            aria-label="Đổi ảnh đại diện">📷</button>
+                        <input type="file" id="avatarInput" accept="image/*" style="display:none">
+                    </div>
                     <div class="ph-info">
                         <h1 id="phName">—</h1>
                         <div class="mail" id="phEmail">—</div>
@@ -1104,8 +1384,11 @@
             <!-- Tabs -->
             <nav class="tabs" id="tabs">
                 <button type="button" class="on" data-tab="overview">Tổng quan</button>
+                <button type="button" data-tab="edit">Thông tin</button>
+                <button type="button" data-tab="address">Địa chỉ</button>
                 <button type="button" data-tab="cart">Giỏ hàng</button>
                 <button type="button" data-tab="orders">Đơn hàng</button>
+                <button type="button" data-tab="devices">Thiết bị</button>
                 <button type="button" data-tab="security">Bảo mật</button>
             </nav>
 
@@ -1119,11 +1402,60 @@
                     <div class="info-item"><label>Email</label><b id="ovEmail">—</b></div>
                     <div class="info-item"><label>Phương thức đăng nhập</label><b id="ovProvider">—</b></div>
                     <div class="info-item"><label>Trạng thái email</label><b id="ovVerify">—</b></div>
+                    <div class="info-item"><label>Số điện thoại</label><b id="ovPhone">—</b></div>
+                    <div class="info-item"><label>Địa chỉ mặc định</label><b id="ovDefaultAddr">—</b></div>
                     <div class="info-item"><label>UID</label><b id="ovUid">—</b></div>
                     <div class="info-item"><label>Thành viên từ</label><b id="ovCreated">—</b></div>
                     <div class="info-item"><label>Lần đăng nhập gần nhất</label><b id="ovLast">—</b></div>
                     <div class="info-item"><label>Điểm tích lũy</label><b id="ovPoints">—</b></div>
                 </div>
+            </section>
+
+            <!-- ===== TAB: THÔNG TIN CÁ NHÂN ===== -->
+            <section class="panel hidden" id="tab-edit">
+                <div class="panel-head">
+                    <div>
+                        <h2>Chỉnh sửa thông tin cá nhân</h2>
+                        <p class="sub" style="margin-bottom:0">Cập nhật tên, số điện thoại và địa chỉ mặc định.</p>
+                    </div>
+                </div>
+
+                <div id="msgProfile" class="msg"></div>
+
+                <form id="formProfile" style="max-width:620px">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label>Họ và tên</label>
+                            <input type="text" id="inpName" placeholder="Nguyễn Văn A" autocomplete="name">
+                        </div>
+                        <div class="field">
+                            <label>Số điện thoại</label>
+                            <input type="tel" id="inpPhone" placeholder="09xx xxx xxx" autocomplete="tel">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Địa chỉ mặc định</label>
+                        <textarea id="inpAddress"
+                            placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea>
+                        <small style="font-size:.72rem;color:var(--mut);margin-top:4px;display:block">Địa chỉ này sẽ
+                            được điền sẵn khi bạn thanh toán.</small>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="pri" id="btnSaveProfile">Lưu thay đổi</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ===== TAB: ĐỊA CHỈ ===== -->
+            <section class="panel hidden" id="tab-address">
+                <div class="panel-head">
+                    <div>
+                        <h2>Địa chỉ giao hàng đã lưu</h2>
+                        <p class="sub" style="margin-bottom:0">Quản lý các địa chỉ nhận hàng của bạn.</p>
+                    </div>
+                    <button type="button" class="pri" id="btnAddAddr">+ Thêm địa chỉ</button>
+                </div>
+                <div id="addrArea"></div>
             </section>
 
             <!-- ===== TAB: GIỎ HÀNG ===== -->
@@ -1148,6 +1480,17 @@
                     <button type="button" id="btnRefreshOrders">Làm mới</button>
                 </div>
                 <div id="ordersArea"></div>
+            </section>
+
+            <!-- ===== TAB: THIẾT BỊ ===== -->
+            <section class="panel hidden" id="tab-devices">
+                <div class="panel-head">
+                    <div>
+                        <h2>Lịch sử đăng nhập & thiết bị</h2>
+                        <p class="sub" style="margin-bottom:0">Các phiên đăng nhập gần đây của tài khoản.</p>
+                    </div>
+                </div>
+                <div id="deviceArea"></div>
             </section>
 
             <!-- ===== TAB: BẢO MẬT ===== -->
@@ -1236,9 +1579,33 @@
             signOut,
             sendEmailVerification,
             updatePassword,
+            updateProfile,
             EmailAuthProvider,
             reauthenticateWithCredential
         } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            collection,
+            addDoc,
+            getDocs,
+            query,
+            where,
+            orderBy,
+            limit,
+            serverTimestamp,
+            deleteDoc
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import {
+            getStorage,
+            ref,
+            uploadBytes,
+            getDownloadURL,
+            deleteObject
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCYFn-as8A7fUa3cBf2O2BEvyDe5FeMEkE",
@@ -1247,11 +1614,13 @@
             storageBucket: "no-ad-ytb-premium.firebasestorage.app",
             messagingSenderId: "596118335749",
             appId: "1:596118335749:web:3493cfa9d554b7260c076c",
-            measurementUnits: "G-WLYYVSELEN"
+            measurementId: "G-WLYYVSELEN"
         };
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
 
         /* ---------- Helpers ---------- */
         const $ = s => document.querySelector(s);
@@ -1277,7 +1646,10 @@
             'auth/too-many-requests': 'Bạn thử quá nhiều lần. Vui lòng đợi vài phút.',
             'auth/network-request-failed': 'Lỗi mạng. Kiểm tra kết nối và thử lại.',
             'auth/user-not-found': 'Không tìm thấy tài khoản.',
-            'auth/email-already-in-use': 'Email đã được sử dụng.'
+            'auth/email-already-in-use': 'Email đã được sử dụng.',
+            'storage/unauthorized': 'Không có quyền upload. Kiểm tra Storage Rules.',
+            'storage/canceled': 'Upload đã bị hủy.',
+            'storage/unknown': 'Lỗi upload ảnh. Thử lại.'
         }[code] || 'Đã xảy ra lỗi. Vui lòng thử lại.');
 
         /* ---------- Header island ---------- */
@@ -1290,6 +1662,14 @@
                 topHeader.classList.toggle('island', isIsland);
             }
         }, { passive: true });
+
+        /* ---------- Nút về trang chủ ---------- */
+        $('#brandHome').addEventListener('click', () => {
+            window.location.href = '../trangchu/index.html';
+        });
+        $('#btnHomeTop').addEventListener('click', () => {
+            window.location.href = '../trangchu/index.html';
+        });
 
         /* ---------- Hiện/ẩn mật khẩu ---------- */
         document.querySelectorAll('.eye').forEach(btn => {
@@ -1304,8 +1684,11 @@
         /* ---------- Tabs ---------- */
         const tabPanels = {
             overview: $('#tab-overview'),
+            edit: $('#tab-edit'),
+            address: $('#tab-address'),
             cart: $('#tab-cart'),
             orders: $('#tab-orders'),
+            devices: $('#tab-devices'),
             security: $('#tab-security')
         };
         function goTab(name) {
@@ -1318,36 +1701,136 @@
             if (btn) goTab(btn.dataset.tab);
         });
 
-        /* ---------- Dữ liệu local ---------- */
+        /* ---------- Dữ liệu local (giỏ hàng) ---------- */
         const CART_KEY = 'vault_cart_v2';
-        const ORDER_KEY = 'mall_orders_v1';
-
         const readCart = () => {
             try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
             catch { return []; }
         };
         const writeCart = list => localStorage.setItem(CART_KEY, JSON.stringify(list));
 
-        const readOrders = () => {
-            try { return JSON.parse(localStorage.getItem(ORDER_KEY) || '[]'); }
-            catch { return []; }
-        };
+        /* ---------- State ---------- */
+        let currentUser = null;
+        let userDoc = null; // { name, phone, defaultAddress, addresses: [...], createdAt }
+        let ordersCache = [];
+        let devicesCache = [];
 
-        /* Tìm sản phẩm từ MALL_DATA nếu có (trang chính định nghĩa window.MALL_DATA) */
-        function findProduct(id) {
-            const data = window.MALL_DATA;
-            if (!data?.categories) return null;
-            for (const c of data.categories) {
-                for (const p of (c.products || [])) {
-                    if (p.id === id) return { ...p, catName: c.name, floor: c.floor };
-                }
+        /* ---------- Firestore: user profile ---------- */
+        async function ensureUserDoc(user) {
+            const ref = doc(db, 'users', user.uid);
+            const snap = await getDoc(ref);
+            if (!snap.exists()) {
+                const initial = {
+                    name: user.displayName || user.email?.split('@')[0] || 'Người dùng',
+                    email: user.email || '',
+                    phone: '',
+                    defaultAddress: '',
+                    addresses: [],
+                    createdAt: serverTimestamp(),
+                    updatedAt: serverTimestamp()
+                };
+                await setDoc(ref, initial);
+                return initial;
             }
-            return null;
+            return snap.data();
         }
 
-        /* ---------- Hiển thị ---------- */
+        async function loadUserDoc(user) {
+            const ref = doc(db, 'users', user.uid);
+            const snap = await getDoc(ref);
+            userDoc = snap.exists() ? snap.data() : null;
+            return userDoc;
+        }
+
+        /* ---------- Firestore: login history ---------- */
+        function detectDevice() {
+            const ua = navigator.userAgent;
+            let os = 'Không rõ';
+            if (/Windows/i.test(ua)) os = 'Windows';
+            else if (/Mac OS/i.test(ua)) os = 'macOS';
+            else if (/Android/i.test(ua)) os = 'Android';
+            else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+            else if (/Linux/i.test(ua)) os = 'Linux';
+
+            let browser = 'Không rõ';
+            if (/Edg/i.test(ua)) browser = 'Edge';
+            else if (/Chrome/i.test(ua) && !/Edg/i.test(ua)) browser = 'Chrome';
+            else if (/Firefox/i.test(ua)) browser = 'Firefox';
+            else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = 'Safari';
+
+            return { os, browser };
+        }
+
+        async function logLogin(user) {
+            try {
+                const { os, browser } = detectDevice();
+                const deviceId = localStorage.getItem('mall_device_id') || (() => {
+                    const id = 'dev_' + Math.random().toString(36).slice(2, 12);
+                    localStorage.setItem('mall_device_id', id);
+                    return id;
+                })();
+                await addDoc(collection(db, 'users', user.uid, 'logins'), {
+                    deviceId,
+                    os,
+                    browser,
+                    ua: navigator.userAgent,
+                    loginAt: serverTimestamp(),
+                    lastSeenAt: serverTimestamp()
+                });
+            } catch (err) {
+                console.warn('logLogin failed:', err);
+            }
+        }
+
+        async function loadDevices(user) {
+            try {
+                const q = query(
+                    collection(db, 'users', user.uid, 'logins'),
+                    orderBy('loginAt', 'desc'),
+                    limit(20)
+                );
+                const snap = await getDocs(q);
+                const currentDeviceId = localStorage.getItem('mall_device_id');
+                devicesCache = snap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        id: d.id,
+                        ...data,
+                        loginAt: data.loginAt?.toDate?.() || new Date(),
+                        isCurrent: data.deviceId === currentDeviceId
+                    };
+                });
+            } catch (err) {
+                console.warn('loadDevices failed:', err);
+                devicesCache = [];
+            }
+        }
+
+        /* ---------- Firestore: orders ---------- */
+        async function loadOrders(user) {
+            try {
+                const q = query(
+                    collection(db, 'users', user.uid, 'orders'),
+                    orderBy('createdAt', 'desc'),
+                    limit(50)
+                );
+                const snap = await getDocs(q);
+                ordersCache = snap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        id: d.id,
+                        ...data,
+                        createdAt: data.createdAt?.toDate?.() || new Date()
+                    };
+                });
+            } catch (err) {
+                console.warn('loadOrders failed:', err);
+                ordersCache = [];
+            }
+        }
+
+        /* ---------- Render badges ---------- */
         function renderBadges(user) {
-            const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
             const provider = user.providerData?.[0]?.providerId;
             const badges = [];
             if (user.emailVerified) badges.push('<span class="ph-badge ok">Email đã xác minh</span>');
@@ -1362,39 +1845,218 @@
         }
 
         function renderOverview(user) {
-            const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
+            const name = userDoc?.name || user.displayName || user.email?.split('@')[0] || 'Người dùng';
             $('#ovName').textContent = name;
             $('#ovEmail').textContent = user.email || '—';
 
             const provider = user.providerData?.[0]?.providerId;
             $('#ovProvider').textContent = provider === 'google.com' ? 'Google' : 'Email / Mật khẩu';
             $('#ovVerify').textContent = user.emailVerified ? 'Đã xác minh' : 'Chưa xác minh';
+            $('#ovPhone').textContent = userDoc?.phone || '—';
+            $('#ovDefaultAddr').textContent = userDoc?.defaultAddress || '—';
             $('#ovUid').textContent = user.uid;
             $('#ovCreated').textContent = user.metadata?.creationTime
                 ? new Date(user.metadata.creationTime).toLocaleString('vi-VN') : '—';
             $('#ovLast').textContent = user.metadata?.lastSignInTime
                 ? new Date(user.metadata.lastSignInTime).toLocaleString('vi-VN') : '—';
 
-            const orders = readOrders();
-            const spent = orders.reduce((s, o) => s + (o.total || 0), 0);
-            const points = Math.floor(spent / 100000); // 1 điểm / 100.000đ
+            const spent = ordersCache.reduce((s, o) => s + (o.total || 0), 0);
+            const points = Math.floor(spent / 100000);
             $('#ovPoints').textContent = points.toLocaleString('vi-VN') + ' điểm';
         }
 
-        function renderStats(user) {
+        function renderStats() {
             const cart = readCart();
             const count = cart.reduce((s, x) => s + (x.n || 0), 0);
-            const orders = readOrders();
-            const spent = orders.reduce((s, o) => s + (o.total || 0), 0);
+            const spent = ordersCache.reduce((s, o) => s + (o.total || 0), 0);
             const points = Math.floor(spent / 100000);
 
             $('#stCart').textContent = count;
-            $('#stOrders').textContent = orders.length;
+            $('#stOrders').textContent = ordersCache.length;
             $('#stSpent').textContent = money(spent);
             $('#stPoints').textContent = points.toLocaleString('vi-VN');
         }
 
-        /* ---------- Giỏ hàng ---------- */
+        /* ---------- Render form thông tin ---------- */
+        function renderProfileForm(user) {
+            $('#inpName').value = userDoc?.name || user.displayName || '';
+            $('#inpPhone').value = userDoc?.phone || '';
+            $('#inpAddress').value = userDoc?.defaultAddress || '';
+        }
+
+        /* ---------- Render địa chỉ ---------- */
+        function renderAddresses() {
+            const area = $('#addrArea');
+            const list = userDoc?.addresses || [];
+
+            if (!list.length) {
+                area.innerHTML = `
+      <div class="empty-state">
+        <span class="ico">📍</span>
+        <b>Chưa có địa chỉ nào</b>
+        <p>Thêm địa chỉ giao hàng để thanh toán nhanh hơn.</p>
+        <button type="button" class="pri" id="btnAddAddrEmpty">+ Thêm địa chỉ đầu tiên</button>
+      </div>`;
+                const btn = area.querySelector('#btnAddAddrEmpty');
+                if (btn) btn.onclick = openAddressModal;
+                return;
+            }
+
+            area.innerHTML = `
+    <div class="addr-list">
+      ${list.map((a, idx) => `
+        <div class="addr-card ${a.isDefault ? 'default' : ''}">
+          <div class="addr-ico">${a.isDefault ? '🏠' : '📍'}</div>
+          <div class="addr-info">
+            <b class="addr-name">${esc(a.name || userDoc?.name || 'Người nhận')}${a.isDefault ? '<span class="addr-tag">Mặc định</span>' : ''}</b>
+            <div class="addr-line">${esc(a.phone || '—')}</div>
+            <div class="addr-line">${esc(a.address || '—')}</div>
+          </div>
+          <div class="addr-actions">
+            ${!a.isDefault ? `<button type="button" data-addr-default="${idx}">Đặt mặc định</button>` : ''}
+            <button type="button" class="danger" data-addr-del="${idx}">Xóa</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+
+            area.querySelectorAll('[data-addr-default]').forEach(btn => {
+                btn.onclick = () => setDefaultAddress(+btn.dataset.addrDefault);
+            });
+            area.querySelectorAll('[data-addr-del]').forEach(btn => {
+                btn.onclick = () => removeAddress(+btn.dataset.addrDel);
+            });
+        }
+
+        async function setDefaultAddress(idx) {
+            if (!currentUser) return;
+            const list = [...(userDoc?.addresses || [])];
+            if (!list[idx]) return;
+            list.forEach((a, i) => a.isDefault = i === idx);
+            const newDefault = list[idx];
+            try {
+                await updateDoc(doc(db, 'users', currentUser.uid), {
+                    addresses: list,
+                    defaultAddress: newDefault.address,
+                    updatedAt: serverTimestamp()
+                });
+                userDoc = { ...userDoc, addresses: list, defaultAddress: newDefault.address };
+                renderAddresses();
+                renderOverview(currentUser);
+                toast('Đã đặt làm địa chỉ mặc định');
+            } catch (err) {
+                toast('Lỗi khi lưu: ' + (err.code || err.message));
+            }
+        }
+
+        async function removeAddress(idx) {
+            if (!currentUser) return;
+            if (!confirm('Xóa địa chỉ này?')) return;
+            const list = [...(userDoc?.addresses || [])];
+            const wasDefault = list[idx]?.isDefault;
+            list.splice(idx, 1);
+            if (wasDefault && list.length) list[0].isDefault = true;
+            const newDefault = list.find(a => a.isDefault)?.address || '';
+            try {
+                await updateDoc(doc(db, 'users', currentUser.uid), {
+                    addresses: list,
+                    defaultAddress: newDefault,
+                    updatedAt: serverTimestamp()
+                });
+                userDoc = { ...userDoc, addresses: list, defaultAddress: newDefault };
+                renderAddresses();
+                renderOverview(currentUser);
+                toast('Đã xóa địa chỉ');
+            } catch (err) {
+                toast('Lỗi khi xóa: ' + (err.code || err.message));
+            }
+        }
+
+        /* ---------- Modal địa chỉ ---------- */
+        let addrModal = null;
+        function openAddressModal() {
+            if (!addrModal) {
+                const dialog = document.createElement('dialog');
+                dialog.id = 'addrDlg';
+                dialog.style.cssText = 'background:#fff;border:1px solid var(--bd);border-radius:20px;padding:24px;width:min(95vw,560px);max-height:90dvh;overflow-y:auto;color:var(--ink);';
+                dialog.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--bd)">
+            <h3 style="font-family:var(--serif);font-size:1.4rem;font-weight:700" id="addrDlgTitle">Thêm địa chỉ</h3>
+            <button type="button" style="padding:5px 11px" onclick="this.closest('dialog').close()">✕</button>
+          </div>
+          <form id="addrForm">
+            <div class="field">
+              <label>Họ tên người nhận</label>
+              <input type="text" id="addrName" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="field">
+              <label>Số điện thoại</label>
+              <input type="tel" id="addrPhone" placeholder="09xx xxx xxx" required>
+            </div>
+            <div class="field">
+              <label>Địa chỉ</label>
+              <textarea id="addrLine" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành" required></textarea>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:.84rem;cursor:pointer;margin:12px 0 16px">
+              <input type="checkbox" id="addrDefault" style="accent-color:var(--ac);width:16px;height:16px">
+              <span>Đặt làm địa chỉ mặc định</span>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="pri" id="addrSaveBtn">Lưu địa chỉ</button>
+              <button type="button" onclick="this.closest('dialog').close()">Hủy</button>
+            </div>
+          </form>`;
+                document.body.appendChild(dialog);
+                addrModal = dialog;
+                dialog.querySelector('#addrForm').addEventListener('submit', saveNewAddress);
+            }
+            addrModal.querySelector('#addrName').value = userDoc?.name || currentUser?.displayName || '';
+            addrModal.querySelector('#addrPhone').value = userDoc?.phone || '';
+            addrModal.querySelector('#addrLine').value = '';
+            addrModal.querySelector('#addrDefault').checked = !(userDoc?.addresses || []).length;
+            addrModal.showModal();
+        }
+
+        async function saveNewAddress(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+            const name = addrModal.querySelector('#addrName').value.trim();
+            const phone = addrModal.querySelector('#addrPhone').value.trim();
+            const address = addrModal.querySelector('#addrLine').value.trim();
+            const isDefault = addrModal.querySelector('#addrDefault').checked;
+            if (!name || !phone || !address) return toast('Vui lòng nhập đầy đủ thông tin');
+
+            const list = [...(userDoc?.addresses || [])];
+            if (isDefault) list.forEach(a => a.isDefault = false);
+            list.push({ name, phone, address, isDefault });
+            let defaultAddress = userDoc?.defaultAddress || '';
+            if (isDefault || !defaultAddress) defaultAddress = address;
+
+            const btn = addrModal.querySelector('#addrSaveBtn');
+            btn.disabled = true; btn.textContent = 'Đang lưu...';
+            try {
+                await updateDoc(doc(db, 'users', currentUser.uid), {
+                    addresses: list,
+                    defaultAddress,
+                    phone: userDoc?.phone || phone,
+                    updatedAt: serverTimestamp()
+                });
+                userDoc = { ...userDoc, addresses: list, defaultAddress };
+                addrModal.close();
+                renderAddresses();
+                renderOverview(currentUser);
+                renderProfileForm(currentUser);
+                toast('Đã thêm địa chỉ');
+            } catch (err) {
+                toast('Lỗi: ' + (err.code || err.message));
+            } finally {
+                btn.disabled = false; btn.textContent = 'Lưu địa chỉ';
+            }
+        }
+
+        $('#btnAddAddr').addEventListener('click', openAddressModal);
+
+        /* ---------- Render giỏ hàng ---------- */
         function renderCart() {
             const cart = readCart();
             const area = $('#cartArea');
@@ -1410,17 +2072,14 @@
                 return;
             }
 
-            const items = cart.map(x => {
-                const p = findProduct(x.id);
-                return {
-                    id: x.id,
-                    n: x.n,
-                    name: p?.name || x.name || x.id,
-                    price: p?.price || x.price || 0,
-                    img: p?.img || p?.icon || x.img || '📦',
-                    icon: p?.icon || '📦'
-                };
-            });
+            const items = cart.map(x => ({
+                id: x.id,
+                n: x.n,
+                name: x.name || x.id,
+                price: x.price || 0,
+                img: x.img || '📦',
+                icon: x.icon || '📦'
+            }));
 
             const total = items.reduce((s, x) => s + x.price * x.n, 0);
 
@@ -1445,13 +2104,8 @@
     <div class="cart-total">
       <span>Tổng cộng</span>
       <b>${money(total)}</b>
-    </div>
-    <div class="form-actions" style="margin-top:16px">
-      <button type="button" class="pri" id="btnCheckoutCart">Đi đến thanh toán</button>
-    </div>
-  `;
+    </div>`;
 
-            // sự kiện
             area.querySelectorAll('[data-q]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const [id, d] = btn.dataset.q.split(':');
@@ -1463,24 +2117,16 @@
                     const next = cartNow.filter(x => x.n > 0);
                     writeCart(next);
                     renderCart();
-                    renderStats(auth.currentUser);
+                    renderStats();
                 });
-            });
-
-            const checkoutBtn = area.querySelector('#btnCheckoutCart');
-            if (checkoutBtn) checkoutBtn.addEventListener('click', () => {
-                toast('Chuyển đến trang thanh toán...');
-                // Nếu bạn có trang checkout riêng, đổi URL bên dưới:
-                // window.location.href = '../checkout/index.html';
             });
         }
 
-        /* ---------- Đơn hàng ---------- */
+        /* ---------- Render đơn hàng ---------- */
         function renderOrders() {
-            const orders = readOrders();
             const area = $('#ordersArea');
 
-            if (!orders.length) {
+            if (!ordersCache.length) {
                 area.innerHTML = `
       <div class="empty-state">
         <span class="ico">📦</span>
@@ -1491,17 +2137,14 @@
                 return;
             }
 
-            area.innerHTML = orders.map(o => {
-                const items = (o.items || []).map(it => {
-                    const p = findProduct(it.id);
-                    return {
-                        ...it,
-                        name: p?.name || it.name || it.id,
-                        price: p?.price || it.price || 0,
-                        img: p?.img || p?.icon || it.img || '📦',
-                        icon: p?.icon || '📦'
-                    };
-                });
+            area.innerHTML = ordersCache.map(o => {
+                const items = (o.items || []).map(it => ({
+                    ...it,
+                    name: it.name || it.id,
+                    price: it.price || 0,
+                    img: it.img || '📦',
+                    icon: it.icon || '📦'
+                }));
                 const statusClass = o.status === 'done' ? 'done' : (o.status === 'cancel' ? 'cancel' : '');
                 const statusText = o.status === 'done' ? 'Hoàn thành'
                     : o.status === 'cancel' ? 'Đã hủy'
@@ -1537,7 +2180,120 @@
             }).join('');
         }
 
-        /* ---------- Bảo mật ---------- */
+        /* ---------- Render thiết bị ---------- */
+        function renderDevices() {
+            const area = $('#deviceArea');
+            if (!devicesCache.length) {
+                area.innerHTML = `
+      <div class="empty-state">
+        <span class="ico">💻</span>
+        <b>Chưa có lịch sử đăng nhập</b>
+        <p>Lần đăng nhập gần đây của bạn sẽ xuất hiện ở đây.</p>
+      </div>`;
+                return;
+            }
+
+            const iconFor = os => {
+                if (os === 'iOS' || os === 'Android') return '📱';
+                if (os === 'Windows') return '💻';
+                if (os === 'macOS') return '🖥️';
+                if (os === 'Linux') return '🐧';
+                return '💻';
+            };
+
+            area.innerHTML = `
+    <div class="device-list">
+      ${devicesCache.map(d => `
+        <div class="device-card">
+          <span class="device-ico">${iconFor(d.os)}</span>
+          <div class="device-info">
+            <b>${esc(d.browser)} · ${esc(d.os)} ${d.isCurrent ? '<span class="device-current">Thiết bị này</span>' : ''}</b>
+            <small>Đăng nhập: ${d.loginAt ? new Date(d.loginAt).toLocaleString('vi-VN') : '—'}</small>
+            <small style="font-size:.7rem;color:#94A3B8;word-break:break-all">${esc((d.ua || '').slice(0, 90))}${(d.ua || '').length > 90 ? '…' : ''}</small>
+          </div>
+        </div>
+      `).join('')}
+    </div>`;
+        }
+
+        /* ---------- Đổi avatar ---------- */
+        async function handleAvatarUpload(file) {
+            if (!currentUser) return;
+            if (!file) return;
+            if (!/^image\//.test(file.type)) return toast('Vui lòng chọn file ảnh');
+            if (file.size > 5 * 1024 * 1024) return toast('Ảnh quá lớn (tối đa 5MB)');
+
+            const btn = $('#btnEditAvatar');
+            btn.disabled = true; btn.textContent = '...';
+            try {
+                const oldUrl = currentUser.photoURL;
+                const storageRef = ref(storage, `avatars/${currentUser.uid}/${Date.now()}_${file.name}`);
+                await uploadBytes(storageRef, file);
+                const url = await getDownloadURL(storageRef);
+                await updateProfile(currentUser, { photoURL: url });
+                await updateDoc(doc(db, 'users', currentUser.uid), {
+                    photoURL: url,
+                    updatedAt: serverTimestamp()
+                });
+                if (oldUrl && oldUrl.includes('/avatars/')) {
+                    try {
+                        const oldRef = ref(storage, oldUrl);
+                        await deleteObject(oldRef);
+                    } catch (_) { /* ignore */ }
+                }
+                renderProfileUser(currentUser);
+                setHeaderUser(currentUser);
+                toast('Đã cập nhật ảnh đại diện');
+            } catch (err) {
+                toast('Lỗi upload: ' + (err.code || err.message));
+            } finally {
+                btn.disabled = false; btn.textContent = '📷';
+            }
+        }
+        $('#btnEditAvatar').addEventListener('click', () => $('#avatarInput').click());
+        $('#avatarInput').addEventListener('change', e => {
+            const file = e.target.files?.[0];
+            if (file) handleAvatarUpload(file);
+            e.target.value = '';
+        });
+
+        /* ---------- Lưu thông tin cá nhân ---------- */
+        $('#formProfile').addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!currentUser) return;
+            const msg = $('#msgProfile');
+            const name = $('#inpName').value.trim();
+            const phone = $('#inpPhone').value.trim();
+            const address = $('#inpAddress').value.trim();
+
+            if (!name) { msg.textContent = 'Vui lòng nhập họ tên.'; msg.className = 'msg show error'; return; }
+            if (phone && !/^[0-9+\s\-().]{8,}$/.test(phone)) { msg.textContent = 'Số điện thoại không hợp lệ.'; msg.className = 'msg show error'; return; }
+
+            const btn = $('#btnSaveProfile');
+            btn.disabled = true; btn.textContent = 'Đang lưu...';
+            try {
+                await updateProfile(currentUser, { displayName: name });
+                await updateDoc(doc(db, 'users', currentUser.uid), {
+                    name,
+                    phone,
+                    defaultAddress: address,
+                    updatedAt: serverTimestamp()
+                });
+                userDoc = { ...userDoc, name, phone, defaultAddress: address };
+                msg.textContent = 'Đã lưu thông tin.';
+                msg.className = 'msg show ok';
+                setHeaderUser(currentUser);
+                renderProfileUser(currentUser);
+                renderOverview(currentUser);
+            } catch (err) {
+                msg.textContent = 'Lỗi: ' + (err.code || err.message);
+                msg.className = 'msg show error';
+            } finally {
+                btn.disabled = false; btn.textContent = 'Lưu thay đổi';
+            }
+        });
+
+        /* ---------- Bảo mật: đổi mật khẩu ---------- */
         $('#formChangePass').addEventListener('submit', async e => {
             e.preventDefault();
             const msg = $('#msgPass');
@@ -1568,7 +2324,6 @@
             btn.disabled = true; btn.textContent = 'Đang cập nhật...';
 
             try {
-                // Cần xác thực lại trước khi đổi mật khẩu
                 const cred = EmailAuthProvider.credential(user.email, cur.value);
                 await reauthenticateWithCredential(user, cred);
                 await updatePassword(user, np.value);
@@ -1606,22 +2361,25 @@
         $('#btnLogout').addEventListener('click', doLogout);
         $('#btnLogoutTop').addEventListener('click', doLogout);
 
-        /* ---------- Nút điều hướng ---------- */
+        /* ---------- Nút điều hướng data-go ---------- */
         document.addEventListener('click', e => {
             const go = e.target.closest('[data-go]');
-            if (go) {
-                // Trang chủ của bạn — đổi URL nếu cần
-                window.location.href = '../index.html';
+            if (go && go.dataset.go === 'home') {
+                window.location.href = '../trangchu/index.html';
             }
         });
+
         $('#btnGoLogin').addEventListener('click', () => {
             window.location.replace('../login/index.html');
         });
 
         /* ---------- Làm mới đơn hàng ---------- */
-        $('#btnRefreshOrders').addEventListener('click', () => {
+        $('#btnRefreshOrders').addEventListener('click', async () => {
+            if (!currentUser) return;
+            await loadOrders(currentUser);
             renderOrders();
-            renderStats(auth.currentUser);
+            renderStats();
+            renderOverview(currentUser);
             toast('Đã làm mới danh sách đơn hàng.');
         });
 
@@ -1630,11 +2388,11 @@
             if (!confirm('Bạn có chắc muốn xóa toàn bộ giỏ hàng?')) return;
             writeCart([]);
             renderCart();
-            renderStats(auth.currentUser);
+            renderStats();
             toast('Đã xóa giỏ hàng.');
         });
 
-        /* ---------- Lắng nghe auth ---------- */
+        /* ---------- Header user ---------- */
         function setHeaderUser(user) {
             const topNote = $('#topNote');
             const topAvatar = $('#topAvatar');
@@ -1644,33 +2402,37 @@
                 topAvatar.onclick = null;
                 return;
             }
-            const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
+            const name = userDoc?.name || user.displayName || user.email?.split('@')[0] || 'Người dùng';
             topNote.textContent = 'Xin chào, ' + name;
-            if (user.photoURL) topAvatar.innerHTML = `<img src="${user.photoURL}" alt="">`;
+            const photo = user.photoURL || userDoc?.photoURL;
+            if (photo) topAvatar.innerHTML = `<img src="${esc(photo)}" alt="">`;
             else topAvatar.textContent = name.charAt(0).toUpperCase();
             topAvatar.classList.remove('hidden');
             topAvatar.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function renderProfileUser(user) {
-            const name = user.displayName || user.email?.split('@')[0] || 'Người dùng';
+            const name = userDoc?.name || user.displayName || user.email?.split('@')[0] || 'Người dùng';
             $('#phName').textContent = name;
             $('#phEmail').textContent = user.email || '—';
 
             const av = $('#phAvatar');
-            if (user.photoURL) av.innerHTML = `<img src="${user.photoURL}" alt="">`;
+            const photo = user.photoURL || userDoc?.photoURL;
+            if (photo) av.innerHTML = `<img src="${esc(photo)}" alt="">`;
             else av.textContent = name.charAt(0).toUpperCase();
 
             renderBadges(user);
             renderOverview(user);
-            renderStats(user);
+            renderStats();
+            renderProfileForm(user);
+            renderAddresses();
+            renderDevices();
 
             const provider = user.providerData?.[0]?.providerId;
             const needVerify = !user.emailVerified && provider !== 'google.com';
             show($('#btnVerifyTop'), needVerify);
             show($('#btnVerify'), needVerify);
 
-            // Ẩn form đổi mật khẩu nếu là Google
             const passForm = $('#formChangePass');
             if (provider === 'google.com') {
                 passForm.style.opacity = .55;
@@ -1685,11 +2447,13 @@
             }
         }
 
-        onAuthStateChanged(auth, user => {
+        /* ---------- Auth state ---------- */
+        onAuthStateChanged(auth, async user => {
             show($('#gateLoading'), false);
-            setHeaderUser(user);
+            currentUser = user;
 
             if (!user) {
+                setHeaderUser(null);
                 show($('#gateLogin'), true);
                 show($('#profileRoot'), false);
                 return;
@@ -1698,6 +2462,20 @@
             show($('#gateLogin'), false);
             show($('#profileRoot'), true);
 
+            try {
+                await ensureUserDoc(user);
+                await loadUserDoc(user);
+                await logLogin(user);
+                await Promise.all([
+                    loadOrders(user),
+                    loadDevices(user)
+                ]);
+            } catch (err) {
+                console.warn('init data failed:', err);
+                toast('Không tải được dữ liệu: ' + (err.code || err.message));
+            }
+
+            setHeaderUser(user);
             renderProfileUser(user);
             renderCart();
             renderOrders();
