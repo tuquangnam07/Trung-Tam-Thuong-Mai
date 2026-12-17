@@ -24,18 +24,24 @@ if ! git diff-index --quiet HEAD -- 2>/dev/null; then
     echo ""
     git status --short
     echo ""
+
     read -p "Bạn có muốn commit trước khi push? (y/n): " commit_now
+
     if [[ "$commit_now" == "y" || "$commit_now" == "Y" ]]; then
-        read -p "Nhập commit message: " msg
-        if [[ -z "$msg" ]]; then
-            msg="update: $(date '+%Y-%m-%d %H:%M')"
+        read -p "Nhập commit message (bỏ trống = tự động lấy thời gian): " msg
+        msg_trimmed=$(echo "$msg" | xargs)
+        if [[ -z "$msg_trimmed" ]]; then
+            msg="update: $(date '+%Y-%m-%d %H:%M:%S')"
         fi
-        git add .
-        git commit -m "$msg"
-        echo -e "${GREEN}✅ Đã commit: $msg${NC}"
     else
-        echo -e "${YELLOW}⚠️  Bỏ qua commit.${NC}"
+        # Không chọn commit → vẫn tự commit với thời gian hiện tại
+        msg="update: $(date '+%Y-%m-%d %H:%M:%S')"
+        echo -e "${YELLOW}⚠️  Bỏ qua nhập message → tự động commit với: $msg${NC}"
     fi
+
+    git add .
+    git commit -m "$msg"
+    echo -e "${GREEN}✅ Đã commit: $msg${NC}"
     echo ""
 fi
 
