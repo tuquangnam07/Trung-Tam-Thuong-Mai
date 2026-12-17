@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Cho phép người dùng đã đăng nhập đọc document admin của chính mình
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+    }
+    
+    // users: người dùng chỉ đọc/ghi dữ liệu của chính mình; admin có thể đọc tất cả
+    match /users/{uid} {
+      allow read, write: if request.auth != null && (request.auth.uid == uid || isAdmin());
+    }
+    
+    // products & categories: mọi người đều đọc được, chỉ admin mới ghi được
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    // orders: admin hoặc chủ đơn hàng
+    match /orders/{id} {
+      allow read, write: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+    
+    // settings: đọc công khai, admin ghi
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    function isAdmin() {
+      return request.auth != null 
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+  }
+}
