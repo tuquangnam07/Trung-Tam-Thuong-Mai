@@ -1,0 +1,27 @@
+# ===== File backup / tạm =====
+*.bak
+*.tmp
+*.temp
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# ===== Editor =====
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ===== OS =====
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# ===== Build output (nếu sau này có) =====
+dist/
+build/
+.cache/
