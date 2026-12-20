@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Câu hỏi thường gặp (FAQ) — MALL</title>
+    <meta name="description"
+        content="Giải đáp các câu hỏi thường gặp về mua sắm, thanh toán, vận chuyển, đổi trả và bảo hành tại trung tâm thương mại MALL.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mallshowroom.vn/faq/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Câu hỏi thường gặp (FAQ) — MALL">
+    <meta property="og:description"
+        content="Giải đáp các câu hỏi thường gặp về mua sắm, thanh toán, vận chuyển, đổi trả và bảo hành tại MALL.">
+    <meta property="og:url" content="https://mallshowroom.vn/faq/">
+    <meta property="og:image" content="https://mallshowroom.vn/mall-favicon.png">
+    <meta property="og:locale" content="vi_VN">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Câu hỏi thường gặp (FAQ) — MALL">
+    <meta name="twitter:description"
+        content="Giải đáp các câu hỏi thường gặp về mua sắm, thanh toán, vận chuyển, đổi trả và bảo hành tại MALL.">
+
+    <link rel="icon" type="image/png" href="../mall-favicon.png">
+    <link rel="apple-touch-icon" href="../mall-favicon.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --ac: #B48327;
+            --ac2: #926619;
+            --gold: #EAB354;
+            --navy: #0F172A;
+            --navy2: #1E293B;
+            --ink: #0F172A;
+            --mut: #64748B;
+            --bd: #E5E2DC;
+            --surface: #FFFFFF;
+            --bg: #F8F7F4;
+            --e: cubic-bezier(.22, .8, .2, 1);
+            --smooth: cubic-bezier(.22, 1, .36, 1);
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --danger: #DC2626;
+            --ok: #16A34A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+            background: var(--bg);
+            min-height: 100dvh;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(900px 520px at 12% -8%, rgba(234, 179, 84, .14), transparent 62%),
+                radial-gradient(760px 460px at 92% 108%, rgba(15, 23, 42, .10), transparent 60%);
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 1px solid var(--bd);
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 10px;
+            padding: 9px 18px;
+            font-size: .84rem;
+            font-weight: 600;
+            transition: transform .18s var(--e), background-color .2s, border-color .2s, color .2s, box-shadow .2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            user-select: none;
+        }
+
+        button:hover {
+            border-color: var(--navy);
+            color: var(--navy);
+        }
+
+        button:active {
+            transform: scale(.97);
+        }
+
+        .pri {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+
+        .pri:hover {
+            background: var(--navy2);
+            border-color: var(--navy2);
+            color: #fff;
+            box-shadow: 0 8px 20px -8px rgba(15, 23, 42, .45);
+        }
+
+        /* ===== HEADER PILL ===== */
+        .top {
+            position: fixed;
+            top: calc(14px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(95vw, 1340px);
+            height: 58px;
+            padding: 0 14px 0 22px;
+            z-index: 45;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(255, 255, 255, .16);
+            backdrop-filter: blur(10px) saturate(140%);
+            -webkit-backdrop-filter: blur(10px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, .45);
+            border-radius: 999px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, .78),
+                inset 0 -1px 2px rgba(180, 131, 39, .10),
+                0 14px 34px -12px rgba(15, 23, 42, .10);
+            transition: width .72s var(--smooth), padding .72s var(--smooth), box-shadow .72s var(--smooth), background-color .72s ease;
+        }
+
+        .top.island {
+            width: min(94vw, 680px);
+            padding: 0 10px 0 18px;
+            background: rgba(255, 255, 255, .28);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            color: var(--navy);
+            border: none;
+            background: none;
+            padding: 4px;
+            cursor: pointer;
+        }
+
+        .brand svg {
+            width: 84px;
+            height: 23px;
+            display: block;
+        }
+
+        .brand .word {
+            fill: currentColor;
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .top-home-btn {
+            height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .72);
+            background: rgba(255, 255, 255, .38);
+            color: var(--ink);
+            font-size: .8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: background-color .25s, border-color .25s;
+        }
+
+        .top-home-btn:hover {
+            background: rgba(255, 255, 255, .94);
+            border-color: var(--ac);
+            color: var(--ac2);
+        }
+
+        .top-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid var(--bd);
+            background: var(--navy);
+            color: var(--gold);
+            font-weight: 800;
+            font-size: .85rem;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .top-avatar:hover {
+            border-color: var(--ac);
+            transform: scale(1.05);
+        }
+
+        .top-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .top-avatar.hidden {
+            display: none;
+        }
+
+        /* ===== SHELL ===== */
+        .shell {
+            position: relative;
+            z-index: 1;
+            width: min(95vw, 1340px);
+            margin: 0 auto;
+            padding: calc(14px + 58px + 30px) 0 48px;
+        }
+
+        /* ===== PAGE BANNER ===== */
+        .page-banner {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, var(--navy) 0%, var(--navy2) 100%);
+            color: #fff;
+            border-radius: 22px;
+            padding: clamp(32px, 5vw, 56px) clamp(24px, 4vw, 52px);
+            margin-bottom: 26px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 24px 60px -26px rgba(15, 23, 42, .4);
+        }
+
+        .page-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background:
+                url('https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat,
+                linear-gradient(135deg, #0F172A, #1E293B);
+            filter: brightness(.4) saturate(110%);
+        }
+
+        .page-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(120deg, rgba(15, 23, 42, .88) 0%, rgba(15, 23, 42, .55) 60%, rgba(15, 23, 42, .35) 100%);
+        }
+
+        .pb-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+
+        .crumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .78rem;
+            color: #94A3B8;
+            margin-bottom: 12px;
+        }
+
+        .crumb button {
+            border: none;
+            background: none;
+            padding: 0;
+            color: #CBD5E1;
+            font-size: .78rem;
+            font-weight: 600;
+        }
+
+        .crumb button:hover {
+            color: var(--gold);
+        }
+
+        .crumb span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .pb-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .page-banner h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+            font-weight: 700;
+            line-height: 1.06;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .page-banner h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .page-banner p {
+            color: rgba(241, 245, 249, .92);
+            font-size: clamp(.92rem, 1.2vw, 1rem);
+            line-height: 1.6;
+            max-width: 580px;
+        }
+
+        /* ===== SEARCH + FILTER ===== */
+        .faq-toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 14px 34px -22px rgba(15, 23, 42, .12);
+        }
+
+        .faq-search {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #FAF9F6;
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 0 14px;
+            height: 46px;
+            transition: border-color .2s, box-shadow .2s, background-color .2s;
+        }
+
+        .faq-search:focus-within {
+            background: #fff;
+            border-color: var(--ac);
+            box-shadow: 0 0 0 3px rgba(180, 131, 39, .14);
+        }
+
+        .faq-search span {
+            font-size: .95rem;
+            flex-shrink: 0;
+        }
+
+        .faq-search input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font: inherit;
+            font-size: .9rem;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .faq-search input::placeholder {
+            color: #94A3B8;
+        }
+
+        .faq-search .clear-btn {
+            border: none;
+            background: #E5E2DC;
+            color: var(--ink);
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border-radius: 50%;
+            font-size: .72rem;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .faq-search .clear-btn.on {
+            display: grid;
+            place-items: center;
+        }
+
+        .faq-search .clear-btn:hover {
+            background: var(--navy);
+            color: #fff;
+            border-color: var(--navy);
+        }
+
+        .faq-cats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cat-pill {
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: .82rem;
+            font-weight: 600;
+            background: #FAF9F6;
+            border: 1px solid var(--bd);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: background-color .2s, border-color .2s, color .2s, transform .18s var(--e);
+        }
+
+        .cat-pill:hover {
+            border-color: var(--ac);
+            color: var(--ac2);
+        }
+
+        .cat-pill.on {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+
+        .cat-pill.on:hover {
+            color: #fff;
+        }
+
+        .cat-pill .cnt {
+            font-size: .7rem;
+            opacity: .75;
+            font-weight: 700;
+        }
+
+        /* ===== FAQ LIST ===== */
+        .faq-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color .22s, box-shadow .22s, transform .22s var(--e);
+            animation: rise .4s var(--smooth) both;
+        }
+
+        .faq-item:hover {
+            border-color: #D6D0C4;
+        }
+
+        .faq-item.open {
+            border-color: var(--ac);
+            box-shadow: 0 12px 28px -16px rgba(180, 131, 39, .4);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .faq-q {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 18px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 0;
+            text-align: left;
+            font-size: .96rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.4;
+            cursor: pointer;
+            transition: background-color .2s;
+        }
+
+        .faq-q:hover {
+            background: #FAF9F6;
+            border-color: transparent;
+            color: var(--ac2);
+        }
+
+        .faq-q .q-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .faq-q .q-tag {
+            display: inline-block;
+            font-size: .66rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #FAF6EE;
+            color: var(--ac2);
+            border: 1px solid #EFE5D1;
+            margin-right: 8px;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .faq-q .q-toggle {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #F3F0E8;
+            color: var(--navy);
+            display: grid;
+            place-items: center;
+            font-size: .85rem;
+            font-weight: 800;
+            transition: transform .35s var(--smooth), background-color .25s, color .25s;
+        }
+
+        .faq-item.open .q-toggle {
+            transform: rotate(45deg);
+            background: var(--ac);
+            color: #fff;
+        }
+
+        .faq-a {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .4s var(--smooth);
+        }
+
+        .faq-item.open .faq-a {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-a-inner {
+            overflow: hidden;
+        }
+
+        .faq-a-content {
+            padding: 0 20px 20px;
+            font-size: .9rem;
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        .faq-a-content p {
+            margin-bottom: 10px;
+        }
+
+        .faq-a-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-a-content ul,
+        .faq-a-content ol {
+            margin: 8px 0 10px 20px;
+            padding: 0;
+        }
+
+        .faq-a-content li {
+            margin-bottom: 4px;
+        }
+
+        .faq-a-content a {
+            color: var(--ac2);
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .faq-a-content a:hover {
+            color: var(--navy);
+        }
+
+        .faq-a-content strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .faq-a-content code {
+            background: #F3F0E8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: .84em;
+            color: var(--ac2);
+            font-family: ui-monospace, SFMono-Regular, monospace;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+        }
+
+        .empty-state .ico {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .empty-state b {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            font-size: .86rem;
+            color: var(--mut);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+
+        /* ===== CTA CONTACT ===== */
+        .faq-cta {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, var(--navy) 0%, var(--navy2) 100%);
+            color: #fff;
+            border-radius: 18px;
+            padding: clamp(26px, 3.6vw, 40px) clamp(22px, 3.6vw, 44px);
+            margin-top: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 20px 48px -20px rgba(15, 23, 42, .35);
+        }
+
+        .faq-cta::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(700px 320px at 90% 50%, rgba(234, 179, 84, .22), transparent 70%);
+        }
+
+        .faq-cta>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        .faq-cta h2 {
+            font-family: var(--serif);
+            font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+
+        .faq-cta h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .faq-cta p {
+            font-size: .88rem;
+            color: #CBD5E1;
+            line-height: 1.55;
+            max-width: 460px;
+        }
+
+        .faq-cta-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: var(--ac);
+            border-color: var(--ac);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-size: .86rem;
+            font-weight: 700;
+        }
+
+        .btn-gold:hover {
+            background: var(--ac2);
+            border-color: var(--ac2);
+            color: #fff;
+        }
+
+        .btn-ghost-light {
+            background: rgba(15, 23, 42, .38);
+            border-color: rgba(255, 255, 255, .48);
+            color: #fff;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-size: .86rem;
+            font-weight: 700;
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-ghost-light:hover {
+            background: rgba(255, 255, 255, .22);
+            border-color: #fff;
+            color: #fff;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            z-index: 1;
+            margin-top: 48px;
+            background: var(--navy);
+            color: #F8FAFC;
+            border-radius: 18px;
+            padding: 34px clamp(24px, 4vw, 48px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            box-shadow: 0 20px 48px -20px rgba(15, 23, 42, .35);
+        }
+
+        .footer .ft-copy {
+            font-size: .78rem;
+            color: #94A3B8;
+        }
+
+        .footer .ft-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer .ft-links button {
+            border: none;
+            background: none;
+            padding: 2px 0;
+            color: #E2E8F0;
+            font-size: .82rem;
+            font-weight: 500;
+        }
+
+        .footer .ft-links button:hover {
+            color: var(--gold);
+            border-color: transparent;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:860px) {
+            .top {
+                padding: 0 10px 0 16px;
+            }
+
+            .top-home-btn span {
+                display: none;
+            }
+
+            .brand svg {
+                width: 64px;
+                height: 18px;
+            }
+        }
+
+        @media(max-width:560px) {
+            .faq-q {
+                padding: 15px 16px;
+                font-size: .9rem;
+            }
+
+            .faq-a-content {
+                padding: 0 16px 16px;
+                font-size: .86rem;
+            }
+
+            .faq-toolbar {
+                padding: 14px 16px;
+            }
+
+            .cat-pill {
+                padding: 7px 13px;
+                font-size: .78rem;
+            }
+
+            .faq-cta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+
+    <!-- ===== FAQ SCHEMA (JSON-LD) ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "MALL mở cửa vào những giờ nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MALL mở cửa từ 09:30 đến 22:00 tất cả các ngày trong tuần, kể cả cuối tuần và ngày lễ. Riêng khu ẩm thực tầng 4 hoạt động đến 22:30."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể thanh toán bằng những phương thức nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MALL hỗ trợ thanh toán COD (tiền mặt khi nhận hàng), chuyển khoản VietQR qua MB Bank, và thẻ tín dụng/ghi nợ tại quầy. Bạn có thể chọn phương thức phù hợp khi thanh toán."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Phí vận chuyển được tính như thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Phí vận chuyển là 30.000đ cho mọi đơn hàng. Miễn phí vận chuyển toàn quốc cho đơn từ 5.000.000đ trở lên. Giao hỏa tốc nội thành trong 2 giờ áp dụng cho đơn đặt trước 20:00."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể đổi trả sản phẩm trong bao lâu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MALL hỗ trợ đổi trả trong 7 ngày kể từ ngày nhận hàng, với điều kiện sản phẩm còn nguyên tem mác, chưa qua sử dụng và có hóa đơn mua hàng. Một số sản phẩm như đồ lót, mỹ phẩm đã bóc seal không áp dụng đổi trả."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Làm sao để theo dõi đơn hàng của tôi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sau khi đặt hàng thành công, bạn có thể xem trạng thái đơn hàng trong mục 'Đơn hàng' tại trang Tài khoản (profile). Bạn cũng sẽ nhận được email xác nhận và cập nhật trạng thái qua email đã đăng ký."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi quên mật khẩu thì phải làm sao?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tại trang đăng nhập, nhấn vào liên kết 'Quên mật khẩu?', nhập email đã đăng ký và làm theo hướng dẫn trong email để đặt lại mật khẩu. Nếu không nhận được email, hãy kiểm tra hộp thư Spam hoặc liên hệ hotline 1900 0000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể hủy đơn hàng sau khi đã đặt không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bạn có thể hủy đơn hàng trong vòng 1 giờ sau khi đặt nếu đơn chưa được đóng gói. Vào mục 'Đơn hàng' trong Tài khoản và chọn 'Hủy đơn'. Sau khi đơn đã giao cho đơn vị vận chuyển, bạn cần liên hệ hotline để được hỗ trợ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sản phẩm tại MALL có phải hàng chính hãng không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tất cả sản phẩm tại MALL đều là hàng chính hãng 100%, có đầy đủ chứng từ xuất xứ và tem bảo hành của nhà sản xuất. Một số sản phẩm cao cấp như đồng hồ, trang sức đi kèm giấy kiểm định quốc tế (GIA, COSC...)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi có thể tích điểm khi mua hàng không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có. Mỗi 100.000đ chi tiêu bạn tích được 1 điểm. Điểm tích lũy có thể dùng để đổi voucher giảm giá, quà tặng hoặc nâng hạng thành viên (Bạc, Vàng, Kim cương). Xem chi tiết tại trang Tài khoản."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MALL có giao hàng quốc tế không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hiện tại MALL chỉ giao hàng trong lãnh thổ Việt Nam. Chúng tôi đang mở rộng sang thị trường khu vực Đông Nam Á trong tương lai gần. Vui lòng theo dõi thông báo trên website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tôi muốn xuất hóa đơn VAT thì làm thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vui lòng cung cấp thông tin công ty (tên, mã số thuế, địa chỉ) khi đặt hàng hoặc liên hệ hotline 1900 0000 trong vòng 24 giờ sau khi đặt để được xuất hóa đơn VAT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Làm sao để liên hệ bộ phận chăm sóc khách hàng?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bạn có thể liên hệ MALL qua hotline 1900 0000 (09:30–22:00 hằng ngày), email cskh@mallshowroom.vn, hoặc đến trực tiếp quầy CSKH tại tầng 1. Chúng tôi phản hồi trong vòng 24 giờ làm việc."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="top" id="topHeader">
+        <button type="button" class="brand" id="brandHome" aria-label="Về trang chủ MALL">
+            <svg viewBox="0 0 376 100">
+                <path class="word"
+                    d="M10 90V10H34L58 54L82 10H106V90H84V44L62 82H54L32 44V90ZM118 90L150 10H174L206 90H182L176 73H148L142 90ZM154 55H170L162 32ZM218 10H241V70H286V90H218ZM298 10H321V70H366V90H298Z" />
+            </svg>
+        </button>
+        <div class="top-right">
+            <button type="button" class="top-home-btn" id="btnHomeTop" aria-label="Về trang chủ">
+                🏠 <span>Trang chủ</span>
+            </button>
+            <button type="button" class="top-avatar hidden" id="topAvatar" aria-label="Tài khoản">?</button>
+        </div>
+    </header>
+
+    <main class="shell" id="app">
+
+        <!-- ===== BANNER ===== -->
+        <section class="page-banner">
+            <div class="pb-inner">
+                <div class="crumb">
+                    <button type="button" id="crumbHome">Trang chủ</button> / <span>Câu hỏi thường gặp</span>
+                </div>
+                <span class="pb-eyebrow">◆ Trung tâm hỗ trợ MALL</span>
+                <h1>Câu hỏi <span>thường gặp</span></h1>
+                <p>Giải đáp nhanh các thắc mắc về mua sắm, thanh toán, vận chuyển, đổi trả và bảo hành tại MALL. Không
+                    tìm thấy câu trả lời? Liên hệ hotline <b style="color:var(--gold)">1900 0000</b>.</p>
+            </div>
+        </section>
+
+        <!-- ===== TOOLBAR ===== -->
+        <section class="faq-toolbar">
+            <div class="faq-search">
+                <span>🔍</span>
+                <input type="search" id="faqSearch"
+                    placeholder="Tìm kiếm câu hỏi... (ví dụ: vận chuyển, đổi trả, thanh toán)" autocomplete="off"
+                    aria-label="Tìm kiếm câu hỏi">
+                <button type="button" class="clear-btn" id="faqClear" aria-label="Xóa tìm kiếm">✕</button>
+            </div>
+            <div class="faq-cats" id="faqCats" role="tablist" aria-label="Phân loại câu hỏi"></div>
+        </section>
+
+        <!-- ===== FAQ LIST ===== -->
+        <section class="faq-list" id="faqList" aria-live="polite"></section>
+
+        <!-- ===== CTA ===== -->
+        <section class="faq-cta">
+            <div>
+                <h2>Vẫn còn <span>thắc mắc?</span></h2>
+                <p>Đội ngũ CSKH của MALL luôn sẵn sàng hỗ trợ bạn từ 09:30 đến 22:00 mỗi ngày.</p>
+            </div>
+            <div class="faq-cta-actions">
+                <button type="button" class="btn-gold" id="btnCall">📞 Gọi 1900 0000</button>
+                <button type="button" class="btn-ghost-light" id="btnEmail">✉️ Gửi email</button>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="ft-links">
+                <button type="button" data-go="home">Trang chủ</button>
+                <button type="button" data-go="products">Sản phẩm</button>
+                <button type="button" data-go="about">Giới thiệu</button>
+                <button type="button" data-go="contact">Liên hệ</button>
+            </div>
+            <div class="ft-copy">© 2026 MALL. Bảo lưu mọi quyền.</div>
+        </footer>
+
+    </main>
+
+    <script>
+        /* ============================================================
+           DỮ LIỆU FAQ
+           ============================================================ */
+        const FAQ_DATA = [
+            {
+                id: 'q1',
+                cat: 'general',
+                q: 'MALL mở cửa vào những giờ nào?',
+                a: `<p>MALL mở cửa từ <strong>09:30 đến 22:00</strong> tất cả các ngày trong tuần, kể cả cuối tuần và ngày lễ.</p>
+                    <p>Riêng <strong>khu ẩm thực tầng 4</strong> hoạt động đến <strong>22:30</strong> để phục vụ nhu cầu ăn tối muộn.</p>
+                    <p>Bãi xe hoạt động từ 09:00 đến 22:30. Khách gửi xe quá giờ sẽ phát sinh phí theo quy định.</p>`
+            },
+            {
+                id: 'q2',
+                cat: 'payment',
+                q: 'Tôi có thể thanh toán bằng những phương thức nào?',
+                a: `<p>MALL hỗ trợ <strong>3 phương thức thanh toán</strong>:</p>
+                    <ul>
+                        <li><strong>COD (tiền mặt khi nhận hàng)</strong> — thanh toán trực tiếp cho nhân viên giao hàng.</li>
+                        <li><strong>Chuyển khoản VietQR</strong> — quét mã QR qua ứng dụng ngân hàng, xác nhận nhanh 24/7.</li>
+                        <li><strong>Thẻ tín dụng / ghi nợ</strong> — thanh toán tại quầy khi mua trực tiếp.</li>
+                    </ul>
+                    <p>Khi thanh toán trực tuyến, bạn chọn phương thức phù hợp ở bước <em>Thanh toán</em> sau khi thêm sản phẩm vào giỏ.</p>`
+            },
+            {
+                id: 'q3',
+                cat: 'shipping',
+                q: 'Phí vận chuyển được tính như thế nào?',
+                a: `<p>Phí vận chuyển tiêu chuẩn là <strong>30.000đ</strong> cho mọi đơn hàng.</p>
+                    <ul>
+                        <li><strong>Miễn phí vận chuyển toàn quốc</strong> cho đơn từ <strong>5.000.000đ</strong> trở lên.</li>
+                        <li><strong>Giao hỏa tốc nội thành</strong> trong 2 giờ, áp dụng cho đơn đặt trước 20:00.</li>
+                        <li>Đơn hàng được đóng gói hộp quà sang trọng miễn phí theo yêu cầu.</li>
+                    </ul>
+                    <p>Phí vận chuyển sẽ được hiển thị rõ ở bước thanh toán trước khi bạn xác nhận đặt hàng.</p>`
+            },
+            {
+                id: 'q4',
+                cat: 'return',
+                q: 'Tôi có thể đổi trả sản phẩm trong bao lâu?',
+                a: `<p>MALL hỗ trợ <strong>đổi trả trong 7 ngày</strong> kể từ ngày nhận hàng, với điều kiện:</p>
+                    <ul>
+                        <li>Sản phẩm còn nguyên tem mác, chưa qua sử dụng.</li>
+                        <li>Có hóa đơn mua hàng hoặc mã đơn hàng.</li>
+                        <li>Sản phẩm còn đầy đủ phụ kiện, hộp đựng đi kèm.</li>
+                    </ul>
+                    <p><strong>Lưu ý:</strong> Một số sản phẩm như đồ lót, mỹ phẩm đã bóc seal, thực phẩm tươi sống không áp dụng đổi trả.</p>
+                    <p>Để đổi trả, vui lòng liên hệ hotline <strong>1900 0000</strong> hoặc đến trực tiếp quầy CSKH tầng 1.</p>`
+            },
+            {
+                id: 'q5',
+                cat: 'order',
+                q: 'Làm sao để theo dõi đơn hàng của tôi?',
+                a: `<p>Sau khi đặt hàng thành công, bạn có thể theo dõi đơn hàng theo 2 cách:</p>
+                    <ol>
+                        <li>Vào mục <strong>Tài khoản → Đơn hàng</strong> để xem trạng thái mọi đơn hàng đã đặt.</li>
+                        <li>Kiểm tra email xác nhận — MALL gửi cập nhật trạng thái qua email đã đăng ký.</li>
+                    </ol>
+                    <p>Trạng thái đơn hàng gồm: <code>Đang xử lý</code> → <code>Đang giao</code> → <code>Hoàn thành</code> (hoặc <code>Đã hủy</code>).</p>`
+            },
+            {
+                id: 'q6',
+                cat: 'account',
+                q: 'Tôi quên mật khẩu thì phải làm sao?',
+                a: `<p>Tại trang đăng nhập, nhấn vào liên kết <strong>"Quên mật khẩu?"</strong>, nhập email đã đăng ký và làm theo hướng dẫn trong email để đặt lại mật khẩu.</p>
+                    <p>Nếu không nhận được email sau 5 phút:</p>
+                    <ul>
+                        <li>Kiểm tra hộp thư <strong>Spam / Quảng cáo</strong>.</li>
+                        <li>Đảm bảo nhập đúng email đã đăng ký.</li>
+                        <li>Liên hệ hotline <strong>1900 0000</strong> để được hỗ trợ trực tiếp.</li>
+                    </ul>`
+            },
+            {
+                id: 'q7',
+                cat: 'order',
+                q: 'Tôi có thể hủy đơn hàng sau khi đã đặt không?',
+                a: `<p>Bạn có thể hủy đơn hàng <strong>trong vòng 1 giờ</strong> sau khi đặt nếu đơn chưa được đóng gói.</p>
+                    <p>Cách hủy: Vào <strong>Tài khoản → Đơn hàng</strong>, chọn đơn cần hủy và nhấn <strong>"Hủy đơn"</strong>.</p>
+                    <p>Sau khi đơn đã giao cho đơn vị vận chuyển, bạn cần liên hệ hotline <strong>1900 0000</strong> để được hỗ trợ. Đơn hàng đã giao thành công sẽ áp dụng chính sách đổi trả 7 ngày.</p>`
+            },
+            {
+                id: 'q8',
+                cat: 'general',
+                q: 'Sản phẩm tại MALL có phải hàng chính hãng không?',
+                a: `<p><strong>Có.</strong> Tất cả sản phẩm tại MALL đều là <strong>hàng chính hãng 100%</strong>, có đầy đủ:</p>
+                    <ul>
+                        <li>Chứng từ xuất xứ từ nhà sản xuất / nhà phân phối chính thức.</li>
+                        <li>Tem bảo hành của hãng.</li>
+                        <li>Hóa đơn mua hàng hợp lệ.</li>
+                    </ul>
+                    <p>Một số sản phẩm cao cấp như đồng hồ, trang sức đi kèm <strong>giấy kiểm định quốc tế</strong> (GIA, COSC...) để đảm bảo chất lượng và giá trị.</p>`
+            },
+            {
+                id: 'q9',
+                cat: 'account',
+                q: 'Tôi có thể tích điểm khi mua hàng không?',
+                a: `<p><strong>Có.</strong> Mỗi <strong>100.000đ</strong> chi tiêu bạn tích được <strong>1 điểm</strong>.</p>
+                    <p>Điểm tích lũy có thể dùng để:</p>
+                    <ul>
+                        <li>Đổi voucher giảm giá cho đơn hàng tiếp theo.</li>
+                        <li>Đổi quà tặng (hộp quà, túi xách, nước hoa mini...).</li>
+                        <li>Nâng hạng thành viên: <strong>Bạc</strong> → <strong>Vàng</strong> → <strong>Kim cương</strong> (ưu đãi tăng dần).</li>
+                    </ul>
+                    <p>Xem số điểm hiện tại tại trang <strong>Tài khoản → Tổng quan</strong>.</p>`
+            },
+            {
+                id: 'q10',
+                cat: 'shipping',
+                q: 'MALL có giao hàng quốc tế không?',
+                a: `<p>Hiện tại MALL <strong>chỉ giao hàng trong lãnh thổ Việt Nam</strong>.</p>
+                    <p>Chúng tôi đang mở rộng sang thị trường khu vực Đông Nam Á trong tương lai gần. Vui lòng theo dõi thông báo trên website hoặc đăng ký nhận tin để cập nhật sớm nhất.</p>`
+            },
+            {
+                id: 'q11',
+                cat: 'payment',
+                q: 'Tôi muốn xuất hóa đơn VAT thì làm thế nào?',
+                a: `<p>Vui lòng cung cấp <strong>thông tin công ty</strong> (tên, mã số thuế, địa chỉ) khi đặt hàng hoặc liên hệ hotline <strong>1900 0000</strong> trong vòng <strong>24 giờ</strong> sau khi đặt để được xuất hóa đơn VAT.</p>
+                    <p>Hóa đơn VAT sẽ được gửi qua email trong vòng 3–5 ngày làm việc kể từ khi nhận yêu cầu.</p>`
+            },
+            {
+                id: 'q12',
+                cat: 'general',
+                q: 'Làm sao để liên hệ bộ phận chăm sóc khách hàng?',
+                a: `<p>Bạn có thể liên hệ MALL qua các kênh sau:</p>
+                    <ul>
+                        <li><strong>Hotline:</strong> 1900 0000 (09:30–22:00 hằng ngày)</li>
+                        <li><strong>Email:</strong> cskh@mallshowroom.vn</li>
+                        <li><strong>Trực tiếp:</strong> Quầy CSKH tầng 1, 24 Quang Trung, Thành Vinh, Nghệ An</li>
+                    </ul>
+                    <p>Chúng tôi phản hồi trong vòng <strong>24 giờ làm việc</strong>.</p>`
+            }
+        ];
+
+        /* ============================================================
+           DANH MỤC
+           ============================================================ */
+        const CATS = [
+            { id: 'all', label: 'Tất cả', icon: '📋' },
+            { id: 'general', label: 'Chung', icon: '🏛️' },
+            { id: 'payment', label: 'Thanh toán', icon: '💳' },
+            { id: 'shipping', label: 'Vận chuyển', icon: '🚚' },
+            { id: 'return', label: 'Đổi trả', icon: '🔄' },
+            { id: 'order', label: 'Đơn hàng', icon: '📦' },
+            { id: 'account', label: 'Tài khoản', icon: '👤' }
+        ];
+
+        /* ============================================================
+           STATE
+           ============================================================ */
+        let state = { cat: 'all', q: '' };
+        let openId = null;
+
+        /* ============================================================
+           RENDER
+           ============================================================ */
+        const $ = s => document.querySelector(s);
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        function getFiltered() {
+            const q = state.q.trim().toLowerCase();
+            return FAQ_DATA.filter(item => {
+                const matchCat = state.cat === 'all' || item.cat === state.cat;
+                const matchQ = !q || (item.q + ' ' + item.a).toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+        }
+
+        function renderCats() {
+            $('#faqCats').innerHTML = CATS.map(c => {
+                const cnt = c.id === 'all' ? FAQ_DATA.length : FAQ_DATA.filter(x => x.cat === c.id).length;
+                return `<button type="button" class="cat-pill ${state.cat === c.id ? 'on' : ''}" data-cat="${c.id}" role="tab" aria-selected="${state.cat === c.id}">
+                    ${c.icon} ${esc(c.label)} <span class="cnt">(${cnt})</span>
+                </button>`;
+            }).join('');
+        }
+
+        function renderList() {
+            const list = getFiltered();
+            const area = $('#faqList');
+
+            if (!list.length) {
+                area.innerHTML = `
+                <div class="empty-state">
+                    <span class="ico">🔍</span>
+                    <b>Không tìm thấy câu hỏi phù hợp</b>
+                    <p>Thử từ khóa khác hoặc chọn lại danh mục phía trên.</p>
+                    <button type="button" class="pri" id="resetFilter">Đặt lại bộ lọc</button>
+                </div>`;
+                const btn = $('#resetFilter');
+                if (btn) btn.onclick = () => {
+                    state = { cat: 'all', q: '' };
+                    $('#faqSearch').value = '';
+                    $('#faqClear').classList.remove('on');
+                    renderCats();
+                    renderList();
+                };
+                return;
+            }
+
+            const catMap = Object.fromEntries(CATS.map(c => [c.id, c]));
+
+            area.innerHTML = list.map((item, idx) => {
+                const isOpen = openId === item.id;
+                const cat = catMap[item.cat];
+                return `
+                <article class="faq-item ${isOpen ? 'open' : ''}" data-id="${item.id}" style="animation-delay:${idx * 30}ms">
+                    <button type="button" class="faq-q" aria-expanded="${isOpen}" aria-controls="ans-${item.id}">
+                        <span class="q-text">
+                            <span class="q-tag">${cat?.icon || '📌'} ${esc(cat?.label || 'Khác')}</span>
+                            ${esc(item.q)}
+                        </span>
+                        <span class="q-toggle" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-a" id="ans-${item.id}" role="region">
+                        <div class="faq-a-inner">
+                            <div class="faq-a-content">${item.a}</div>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            // Gắn sự kiện toggle
+            area.querySelectorAll('.faq-q').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.closest('.faq-item').dataset.id;
+                    openId = openId === id ? null : id;
+                    renderList();
+                    // Giữ focus sau khi re-render
+                    if (openId === id) {
+                        const el = area.querySelector(`[data-id="${id}"]`);
+                        if (el) {
+                            const rect = el.getBoundingClientRect();
+                            if (rect.top < 80 || rect.bottom > window.innerHeight - 80) {
+                                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        }
+                    }
+                });
+            });
+        }
+
+        function renderAll() {
+            renderCats();
+            renderList();
+        }
+
+        /* ============================================================
+           SỰ KIỆN
+           ============================================================ */
+        $('#faqCats').addEventListener('click', e => {
+            const btn = e.target.closest('[data-cat]');
+            if (!btn) return;
+            state.cat = btn.dataset.cat;
+            openId = null;
+            renderAll();
+        });
+
+        $('#faqSearch').addEventListener('input', e => {
+            state.q = e.target.value;
+            $('#faqClear').classList.toggle('on', !!state.q);
+            openId = null;
+            renderList();
+        });
+
+        $('#faqClear').addEventListener('click', () => {
+            state.q = '';
+            $('#faqSearch').value = '';
+            $('#faqClear').classList.remove('on');
+            openId = null;
+            renderList();
+            $('#faqSearch').focus();
+        });
+
+        /* ---------- Header island ---------- */
+        const topHeader = $('#topHeader');
+        let isIsland = false;
+        window.addEventListener('scroll', () => {
+            const should = window.scrollY > 24;
+            if (should !== isIsland) {
+                isIsland = should;
+                topHeader.classList.toggle('island', isIsland);
+            }
+        }, { passive: true });
+
+        /* ---------- Điều hướng ---------- */
+        $('#brandHome').addEventListener('click', () => location.href = '../trangchu/index.html');
+        $('#btnHomeTop').addEventListener('click', () => location.href = '../trangchu/index.html');
+        $('#crumbHome').addEventListener('click', () => location.href = '../trangchu/index.html');
+
+        document.addEventListener('click', e => {
+            const go = e.target.closest('[data-go]');
+            if (go) {
+                const map = {
+                    home: '../trangchu/index.html',
+                    products: '../trangchu/index.html#products',
+                    about: '../trangchu/index.html#about',
+                    contact: '../trangchu/index.html#contact'
+                };
+                location.href = map[go.dataset.go] || '../trangchu/index.html';
+            }
+        });
+
+        /* ---------- CTA ---------- */
+        $('#btnCall').addEventListener('click', () => {
+            location.href = 'tel:19000000';
+        });
+        $('#btnEmail').addEventListener('click', () => {
+            location.href = 'mailto:cskh@mallshowroom.vn?subject=Câu hỏi từ FAQ';
+        });
+
+        /* ============================================================
+           KHỞI TẠO
+           ============================================================ */
+        renderAll();
+    </script>
+</body>
+
+</html>

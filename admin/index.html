@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Admin — MALL</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../mall-favicon.png">
+    <link rel="apple-touch-icon" href="../mall-favicon.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ac: #B48327;
+            --ac2: #926619;
+            --gold: #EAB354;
+            --navy: #0F172A;
+            --navy2: #1E293B;
+            --ink: #0F172A;
+            --mut: #64748B;
+            --bd: #E5E2DC;
+            --surface: #FFFFFF;
+            --bg: #F8F7F4;
+            --e: cubic-bezier(.22, .8, .2, 1);
+            --smooth: cubic-bezier(.22, 1, .36, 1);
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --danger: #DC2626;
+            --ok: #16A34A;
+            --warn: #D97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: none
+        }
+
+        html::-webkit-scrollbar {
+            display: none
+        }
+
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+            background: var(--bg);
+            min-height: 100dvh
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: 1px solid var(--bd);
+            background: var(--surface);
+            color: var(--ink);
+            border-radius: 10px;
+            padding: 9px 18px;
+            font-size: .84rem;
+            font-weight: 600;
+            transition: transform .18s var(--e), background-color .2s, border-color .2s, color .2s, box-shadow .2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            user-select: none;
+        }
+
+        button:hover {
+            border-color: var(--navy);
+            color: var(--navy)
+        }
+
+        button:active {
+            transform: scale(.97)
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed
+        }
+
+        .pri {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff
+        }
+
+        .pri:hover:not(:disabled) {
+            background: var(--navy2);
+            border-color: var(--navy2);
+            color: #fff;
+            box-shadow: 0 8px 20px -8px rgba(15, 23, 42, .45)
+        }
+
+        .danger {
+            background: #fff;
+            border-color: #FECACA;
+            color: var(--danger)
+        }
+
+        .danger:hover:not(:disabled) {
+            background: #FEF2F2;
+            border-color: var(--danger);
+            color: var(--danger)
+        }
+
+        .gold {
+            background: var(--ac);
+            border-color: var(--ac);
+            color: #fff
+        }
+
+        .gold:hover:not(:disabled) {
+            background: var(--ac2);
+            border-color: var(--ac2);
+            color: #fff
+        }
+
+        .ok-btn {
+            background: #fff;
+            border-color: #BBF7D0;
+            color: var(--ok)
+        }
+
+        .ok-btn:hover:not(:disabled) {
+            background: #F0FDF4;
+            border-color: var(--ok);
+            color: var(--ok)
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        /* ===== LOGIN GATE ===== */
+        .gate {
+            max-width: 460px;
+            margin: 80px auto;
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 20px;
+            padding: 34px 28px;
+            text-align: center;
+            box-shadow: 0 30px 70px -30px rgba(15, 23, 42, .25);
+        }
+
+        .gate h2 {
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .gate p {
+            font-size: .86rem;
+            color: var(--mut);
+            line-height: 1.6;
+            margin-bottom: 18px
+        }
+
+        .gate .ico {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+            display: block
+        }
+
+        /* ===== LAYOUT ===== */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: 100dvh
+        }
+
+        .sidebar {
+            background: var(--navy);
+            color: #fff;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: sticky;
+            top: 0;
+            height: 100dvh;
+            overflow-y: auto;
+        }
+
+        .sidebar .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 10px;
+            margin-bottom: 14px;
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            border-bottom: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .sidebar .brand svg {
+            width: 28px;
+            height: 28px;
+            fill: currentColor
+        }
+
+        .sb-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: #CBD5E1;
+            font-size: .86rem;
+            font-weight: 600;
+            text-align: left;
+            justify-content: flex-start;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color .2s, color .2s;
+        }
+
+        .sb-link:hover {
+            background: rgba(255, 255, 255, .08);
+            color: #fff
+        }
+
+        .sb-link.on {
+            background: var(--ac);
+            color: #fff
+        }
+
+        .sb-link .ico {
+            font-size: 1.05rem;
+            width: 20px;
+            text-align: center
+        }
+
+        .sb-foot {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, .1)
+        }
+
+        .sb-foot .sb-link {
+            color: #FCA5A5
+        }
+
+        .sb-foot .sb-link:hover {
+            background: rgba(220, 38, 38, .15);
+            color: #FCA5A5
+        }
+
+        .main {
+            padding: 24px clamp(16px, 3vw, 36px);
+            min-width: 0
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            font-family: var(--serif);
+            font-size: 1.9rem;
+            font-weight: 700;
+            line-height: 1.1
+        }
+
+        .topbar .sub {
+            font-size: .82rem;
+            color: var(--mut);
+            margin-top: 2px
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .admin-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 38px;
+            padding: 0 14px 0 4px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            font-size: .82rem;
+            font-weight: 600;
+        }
+
+        .admin-chip .av {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: .78rem;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px
+        }
+
+        .stat {
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 10px 26px -18px rgba(15, 23, 42, .12);
+        }
+
+        .stat .ico {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            display: block
+        }
+
+        .stat b {
+            display: block;
+            font-family: var(--serif);
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.1;
+            margin-bottom: 4px
+        }
+
+        .stat span {
+            font-size: .76rem;
+            color: var(--mut);
+            font-weight: 600
+        }
+
+        .stat.gold b {
+            color: var(--ac2)
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            padding: clamp(18px, 2.6vw, 26px);
+            box-shadow: 0 14px 34px -22px rgba(15, 23, 42, .12);
+            margin-bottom: 20px;
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--bd);
+        }
+
+        .card-head h2 {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 700
+        }
+
+        .card-head .sub {
+            font-size: .8rem;
+            color: var(--mut);
+            margin-top: 2px
+        }
+
+        /* ===== TABLE ===== */
+        .tbl-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--bd);
+            border-radius: 12px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .84rem
+        }
+
+        th,
+        td {
+            padding: 11px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--bd)
+        }
+
+        th {
+            background: #FAF9F6;
+            font-weight: 700;
+            font-size: .74rem;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: var(--mut);
+            white-space: nowrap
+        }
+
+        tr:last-child td {
+            border-bottom: none
+        }
+
+        tr:hover td {
+            background: #FAF9F6
+        }
+
+        td .thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #F3F1ED;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        td .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .cell-flex {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .cell-flex b {
+            font-size: .86rem;
+            color: var(--ink)
+        }
+
+        .cell-flex small {
+            font-size: .74rem;
+            color: var(--mut);
+            display: block
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: .68rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background: #FAF6EE;
+            color: var(--ac2);
+            border: 1px solid #EFE5D1;
+            white-space: nowrap;
+        }
+
+        .badge.ok {
+            background: #F0FDF4;
+            color: var(--ok);
+            border-color: #BBF7D0
+        }
+
+        .badge.warn {
+            background: #FEF2F2;
+            color: var(--danger);
+            border-color: #FECACA
+        }
+
+        .badge.info {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border-color: #BFDBFE
+        }
+
+        .tbl-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .tbl-actions button {
+            padding: 5px 10px;
+            font-size: .74rem;
+            border-radius: 7px
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            align-items: center
+        }
+
+        .filter-search {
+            flex: 1 1 240px;
+            max-width: 400px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #FAF9F6;
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            padding: 0 13px;
+        }
+
+        .filter-search:focus-within {
+            border-color: var(--ac);
+            box-shadow: 0 0 0 3px rgba(180, 131, 39, .14);
+            background: #fff
+        }
+
+        .filter-search input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font: inherit;
+            font-size: .86rem;
+            outline: none
+        }
+
+        .filter-select {
+            height: 40px;
+            padding: 0 14px;
+            border: 1px solid var(--bd);
+            border-radius: 10px;
+            background: #fff;
+            font: inherit;
+            font-size: .84rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .filter-select:focus {
+            border-color: var(--ac)
+        }
+
+        /* ===== MODAL ===== */
+        dialog {
+            background: #fff;
+            border: 1px solid var(--bd);
+            border-radius: 20px;
+            padding: 24px;
+            width: min(95vw, 680px);
+            max-height: 90dvh;
+            overflow-y: auto;
+            margin: auto;
+            box-shadow: 0 24px 60px -15px rgba(15, 23, 42, .3);
+            color: var(--ink);
+        }
+
+        dialog::backdrop {
+            background: rgba(15, 23, 42, .5);
+            backdrop-filter: blur(4px)
+        }
+
+        .dlg-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--bd);
+        }
+
+        .dlg-head h3 {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 700
+        }
+
+        .dlg-close {
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            border-radius: 9px;
+            font-size: .9rem
+        }
+
+        .field {
+            margin-bottom: 14px
+        }
+
+        .field label {
+            display: block;
+            font-size: .76rem;
+            font-weight: 700;
+            color: var(--mut);
+            margin-bottom: 5px
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            font: inherit;
+            font-size: .88rem;
+            color: var(--ink);
+            background: #fff;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.5
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: var(--ac);
+            box-shadow: 0 0 0 3px rgba(180, 131, 39, .14);
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .dlg-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 18px;
+            flex-wrap: wrap
+        }
+
+        /* ===== EMPTY / LOADING ===== */
+        .empty {
+            text-align: center;
+            padding: 44px 20px;
+            color: var(--mut);
+        }
+
+        .empty .ico {
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            display: block
+        }
+
+        .empty b {
+            display: block;
+            font-size: 1rem;
+            color: var(--ink);
+            margin-bottom: 6px
+        }
+
+        .empty p {
+            font-size: .84rem;
+            line-height: 1.55
+        }
+
+        /* ===== TOAST ===== */
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: .82rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s;
+            z-index: 99;
+        }
+
+        #toast.on {
+            opacity: 1
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:1024px) {
+            .admin-layout {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                position: static;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 10px;
+                gap: 4px;
+            }
+
+            .sidebar .brand {
+                width: 100%;
+                margin-bottom: 6px;
+                padding: 8px 10px
+            }
+
+            .sb-link {
+                flex: 0 0 auto;
+                padding: 9px 12px;
+                font-size: .8rem
+            }
+
+            .sb-foot {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: none
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:640px) {
+            .stats {
+                grid-template-columns: 1fr
+            }
+
+            .field-row {
+                grid-template-columns: 1fr
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch
+            }
+
+            .filter-search,
+            .filter-select {
+                max-width: 100%
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== LOGIN GATE ===== -->
+    <div id="gate" class="gate">
+        <span class="ico">🔐</span>
+        <h2>Trang quản trị</h2>
+        <p>Vui lòng đăng nhập bằng tài khoản <b>admin</b> để tiếp tục.</p>
+        <button type="button" class="pri" id="btnGoLogin">Đến trang đăng nhập</button>
+    </div>
+
+    <!-- ===== ADMIN LAYOUT ===== -->
+    <div id="adminRoot" class="admin-layout hidden">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <svg viewBox="0 0 376 100">
+                    <path
+                        d="M10 90V10H34L58 54L82 10H106V90H84V44L62 82H54L32 44V90ZM118 90L150 10H174L206 90H182L176 73H148L142 90ZM154 55H170L162 32ZM218 10H241V70H286V90H218ZM298 10H321V70H366V90H298Z" />
+                </svg>
+                MALL Admin
+            </div>
+
+            <button type="button" class="sb-link on" data-view="dashboard">
+                <span class="ico">📊</span> Dashboard
+            </button>
+            <button type="button" class="sb-link" data-view="members">
+                <span class="ico">👥</span> Thành viên
+            </button>
+            <button type="button" class="sb-link" data-view="products">
+                <span class="ico">📦</span> Sản phẩm
+            </button>
+            <button type="button" class="sb-link" data-view="categories">
+                <span class="ico">📂</span> Danh mục
+            </button>
+            <button type="button" class="sb-link" data-view="orders">
+                <span class="ico">🛒</span> Đơn hàng
+            </button>
+            <button type="button" class="sb-link" data-view="settings">
+                <span class="ico">⚙️</span> Cài đặt
+            </button>
+
+            <div class="sb-foot">
+                <button type="button" class="sb-link" id="btnLogout">
+                    <span class="ico">🚪</span> Đăng xuất
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <div class="topbar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p class="sub" id="pageSub">Tổng quan hệ thống</p>
+                </div>
+                <div class="topbar-actions">
+                    <button type="button" id="btnHome">🏠 Về trang chủ</button>
+                    <span class="admin-chip">
+                        <span class="av" id="adminAv">A</span>
+                        <span id="adminName">Admin</span>
+                    </span>
+                </div>
+            </div>
+
+            <div id="viewRoot"></div>
+        </main>
+    </div>
+
+    <div id="toast"></div>
+
+    <!-- Modals -->
+    <dialog id="memberDlg"></dialog>
+    <dialog id="productDlg"></dialog>
+    <dialog id="categoryDlg"></dialog>
+    <dialog id="orderDlg"></dialog>
+    <dialog id="confirmDlg"></dialog>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import {
+            getAuth, onAuthStateChanged, signOut
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import {
+            getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+            collection, addDoc, getDocs, query, where, orderBy, limit, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        import {
+            getStorage, ref, uploadBytes, getDownloadURL, deleteObject
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYFn-as8A7fUa3cBf2O2BEvyDe5FeMEkE",
+            authDomain: "no-ad-ytb-premium.firebaseapp.com",
+            projectId: "no-ad-ytb-premium",
+            storageBucket: "no-ad-ytb-premium.firebasestorage.app",
+            messagingSenderId: "596118335749",
+            appId: "1:596118335749:web:3493cfa9d554b7260c076c",
+            measurementId: "G-WLYYVSELEN"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        /* ============================================================
+           HELPERS
+           ============================================================ */
+        const $ = s => document.querySelector(s);
+        const show = (el, on) => el.classList.toggle('hidden', !on);
+        const money = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const isImg = v => /\.(png|jpe?g|webp|gif|svg)|^(https?:|data:)/i.test(String(v || '').trim());
+        const media = (v, fb = '📦') => isImg(v)
+            ? `<img src="${esc(v)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(fb)}'))">`
+            : esc(v || fb);
+
+        let toastTimer;
+        const toast = msg => {
+            const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+            clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+        };
+
+        const viError = code => ({
+            'permission-denied': 'Bạn không có quyền thực hiện thao tác này.',
+            'not-found': 'Không tìm thấy dữ liệu.',
+            'auth/network-request-failed': 'Lỗi mạng. Kiểm tra kết nối.',
+            'storage/unauthorized': 'Không có quyền upload.',
+            'storage/canceled': 'Upload đã bị hủy.'
+        }[code] || 'Đã xảy ra lỗi. Vui lòng thử lại.');
+
+        /* ============================================================
+           STATE
+           ============================================================ */
+        let currentUser = null;
+        let isAdmin = false;
+        let currentView = 'dashboard';
+        let membersCache = [];
+        let productsCache = [];
+        let categoriesCache = [];
+        let ordersCache = [];
+        let settingsCache = {};
+        let memberFilter = { q: '', status: 'all' };
+        let productFilter = { q: '', cat: 'all' };
+        let orderFilter = { q: '', status: 'all' };
+
+        /* ============================================================
+           AUTH GUARD
+           ============================================================ */
+        async function checkAdmin(user) {
+            if (!user) return false;
+            try {
+                const snap = await getDoc(doc(db, 'admins', user.uid));
+                return snap.exists();
+            } catch (err) {
+                console.warn('checkAdmin failed:', err);
+                return false;
+            }
+        }
+
+        onAuthStateChanged(auth, async user => {
+            currentUser = user;
+            show($('#gate'), false);
+            show($('#adminRoot'), false);
+            if (!user) {
+                show($('#gate'), true);
+                return;
+            }
+
+            isAdmin = await checkAdmin(user);
+            if (!isAdmin) {
+                show($('#gate'), true);
+                $('#gate').innerHTML = `
+          <span class="ico">🚫</span>
+          <h2>Không có quyền truy cập</h2>
+          <p>Tài khoản <b>${esc(user.email)}</b> không phải là admin. Vui lòng liên hệ quản trị viên.</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+            <button type="button" class="pri" onclick="location.href='../trangchu/index.html'">Về trang chủ</button>
+            <button type="button" class="danger" onclick="signOut(auth)">Đăng xuất</button>
+          </div>`;
+                return;
+            }
+
+            show($('#adminRoot'), true);
+            $('#adminAv').textContent = (user.displayName || user.email || 'A').charAt(0).toUpperCase();
+            $('#adminName').textContent = user.displayName || user.email?.split('@')[0] || 'Admin';
+
+            await loadAllData();
+            renderView(currentView);
+        });
+
+        $('#btnGoLogin').addEventListener('click', () => {
+            location.href = '../login/index.html';
+        });
+        $('#btnHome').addEventListener('click', () => {
+            location.href = '../trangchu/index.html';
+        });
+        $('#btnLogout').addEventListener('click', async () => {
+            if (!confirm('Đăng xuất khỏi trang quản trị?')) return;
+            await signOut(auth);
+            location.href = '../login/index.html';
+        });
+
+        /* ============================================================
+           LOAD DATA
+           ============================================================ */
+        async function loadAllData() {
+            try {
+                const [memSnap, prodSnap, catSnap, ordSnap, setSnap] = await Promise.all([
+                    getDocs(query(collection(db, 'users'), orderBy('createdAt', 'desc'), limit(200))),
+                    getDocs(query(collection(db, 'products'), orderBy('createdAt', 'desc'), limit(500))),
+                    getDocs(query(collection(db, 'categories'), orderBy('name'))),
+                    getDocs(query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(200))),
+                    getDoc(doc(db, 'settings', 'config'))
+                ]);
+
+                membersCache = memSnap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        id: d.id,
+                        ...data,
+                        createdAt: data.createdAt?.toDate?.() || null
+                    };
+                });
+
+                productsCache = prodSnap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        id: d.id,
+                        ...data,
+                        createdAt: data.createdAt?.toDate?.() || null
+                    };
+                });
+
+                categoriesCache = catSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                ordersCache = ordSnap.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        id: d.id,
+                        ...data,
+                        createdAt: data.createdAt?.toDate?.() || null
+                    };
+                });
+
+                settingsCache = setSnap.exists() ? setSnap.data() : {};
+
+            } catch (err) {
+                console.warn('loadAllData failed:', err);
+                toast('Không tải được dữ liệu: ' + viError(err.code));
+            }
+        }
+
+        /* ============================================================
+           NAVIGATION
+           ============================================================ */
+        document.querySelectorAll('.sb-link[data-view]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentView = btn.dataset.view;
+                document.querySelectorAll('.sb-link').forEach(b => b.classList.toggle('on', b === btn));
+                renderView(currentView);
+            });
+        });
+
+        function setPageTitle(title, sub) {
+            $('#pageTitle').textContent = title;
+            $('#pageSub').textContent = sub;
+        }
+
+        function renderView(view) {
+            if (view === 'dashboard') renderDashboard();
+            else if (view === 'members') renderMembers();
+            else if (view === 'products') renderProducts();
+            else if (view === 'categories') renderCategories();
+            else if (view === 'orders') renderOrders();
+            else if (view === 'settings') renderSettings();
+        }
+
+        /* ============================================================
+           DASHBOARD
+           ============================================================ */
+        function renderDashboard() {
+            setPageTitle('Dashboard', 'Tổng quan hệ thống');
+            const totalRevenue = ordersCache
+                .filter(o => o.status !== 'cancel')
+                .reduce((s, o) => s + (o.total || 0), 0);
+            const totalOrders = ordersCache.length;
+            const pendingOrders = ordersCache.filter(o => o.status === 'pending' || !o.status).length;
+            const totalMembers = membersCache.length;
+            const totalProducts = productsCache.length;
+
+            const recentOrders = ordersCache.slice(0, 5);
+            const topProducts = [...productsCache]
+                .sort((a, b) => (b.sold || 0) - (a.sold || 0))
+                .slice(0, 5);
+
+            $('#viewRoot').innerHTML = `
+        <div class="stats">
+          <div class="stat gold"><span class="ico">💰</span><b>${money(totalRevenue)}</b><span>Tổng doanh thu</span></div>
+          <div class="stat"><span class="ico">🛒</span><b>${totalOrders}</b><span>Đơn hàng</span></div>
+          <div class="stat"><span class="ico">⏳</span><b>${pendingOrders}</b><span>Đơn chờ xử lý</span></div>
+          <div class="stat"><span class="ico">👥</span><b>${totalMembers}</b><span>Thành viên</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Đơn hàng gần đây</h2>
+              <div class="sub">5 đơn hàng mới nhất</div>
+            </div>
+            <button type="button" class="pri" onclick="document.querySelector('[data-view=orders]').click()">Xem tất cả →</button>
+          </div>
+          ${recentOrders.length ? `
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày</th></tr></thead>
+                <tbody>
+                  ${recentOrders.map(o => `
+                    <tr>
+                      <td><b>#${esc(o.code || o.id)}</b></td>
+                      <td>${esc(o.customer?.name || o.userName || '—')}</td>
+                      <td><b>${money(o.total)}</b></td>
+                      <td><span class="badge ${o.status === 'done' ? 'ok' : o.status === 'cancel' ? 'warn' : ''}">${statusText(o.status)}</span></td>
+                      <td>${o.createdAt ? o.createdAt.toLocaleString('vi-VN') : '—'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty"><span class="ico">📦</span><b>Chưa có đơn hàng</b><p>Đơn hàng mới sẽ xuất hiện ở đây.</p></div>`}
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Sản phẩm bán chạy</h2>
+              <div class="sub">Top 5 sản phẩm</div>
+            </div>
+            <button type="button" class="pri" onclick="document.querySelector('[data-view=products]').click()">Quản lý →</button>
+          </div>
+          ${topProducts.length ? `
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Đã bán</th></tr></thead>
+                <tbody>
+                  ${topProducts.map(p => `
+                    <tr>
+                      <td><div class="cell-flex"><span class="thumb">${media(p.img || p.icon, p.icon)}</span><div><b>${esc(p.name)}</b></div></div></td>
+                      <td>${esc(p.catName || p.categoryId || '—')}</td>
+                      <td><b>${money(p.price)}</b></td>
+                      <td>${p.sold || 0}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty"><span class="ico">📦</span><b>Chưa có sản phẩm</b><p>Thêm sản phẩm để bắt đầu.</p></div>`}
+        </div>
+      `;
+        }
+
+        function statusText(s) {
+            return s === 'done' ? 'Hoàn thành' : s === 'cancel' ? 'Đã hủy' : s === 'shipping' ? 'Đang giao' : 'Đang xử lý';
+        }
+
+        /* ============================================================
+           MEMBERS
+           ============================================================ */
+        function renderMembers() {
+            setPageTitle('Quản lý thành viên', 'Xem, khóa, xóa thành viên');
+            const filtered = membersCache.filter(m => {
+                const q = memberFilter.q.trim().toLowerCase();
+                const matchQ = !q || (m.name + ' ' + m.email + ' ' + (m.phone || '')).toLowerCase().includes(q);
+                const matchStatus = memberFilter.status === 'all' || (memberFilter.status === 'locked' ? m.locked : !m.locked);
+                return matchQ && matchStatus;
+            });
+
+            $('#viewRoot').innerHTML = `
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-search">
+              <span>🔍</span>
+              <input type="search" id="memSearch" placeholder="Tìm theo tên, email, SĐT..." value="${esc(memberFilter.q)}">
+            </div>
+            <select class="filter-select" id="memStatus">
+              <option value="all" ${memberFilter.status === 'all' ? 'selected' : ''}>Tất cả</option>
+              <option value="active" ${memberFilter.status === 'active' ? 'selected' : ''}>Đang hoạt động</option>
+              <option value="locked" ${memberFilter.status === 'locked' ? 'selected' : ''}>Đã khóa</option>
+            </select>
+            <span style="font-size:.82rem;color:var(--mut);font-weight:600">${filtered.length} / ${membersCache.length} thành viên</span>
+          </div>
+
+          ${filtered.length ? `
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Thành viên</th><th>Email</th><th>SĐT</th><th>Ngày tham gia</th><th>Trạng thái</th><th></th></tr></thead>
+                <tbody>
+                  ${filtered.map(m => `
+                    <tr>
+                      <td>
+                        <div class="cell-flex">
+                          <span class="thumb" style="background:var(--navy);color:var(--gold);font-weight:800">
+                            ${m.photoURL ? `<img src="${esc(m.photoURL)}" alt="">` : esc((m.name || '?').charAt(0).toUpperCase())}
+                          </span>
+                          <div><b>${esc(m.name || '—')}</b></div>
+                        </div>
+                      </td>
+                      <td>${esc(m.email || '—')}</td>
+                      <td>${esc(m.phone || '—')}</td>
+                      <td>${m.createdAt ? m.createdAt.toLocaleDateString('vi-VN') : '—'}</td>
+                      <td><span class="badge ${m.locked ? 'warn' : 'ok'}">${m.locked ? 'Đã khóa' : 'Hoạt động'}</span></td>
+                      <td>
+                        <div class="tbl-actions">
+                          <button type="button" data-member-view="${m.id}">Xem</button>
+                          <button type="button" data-member-lock="${m.id}">${m.locked ? 'Mở khóa' : 'Khóa'}</button>
+                          <button type="button" class="danger" data-member-del="${m.id}">Xóa</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty"><span class="ico">👥</span><b>Không tìm thấy thành viên</b><p>Thử thay đổi bộ lọc hoặc từ khóa.</p></div>`}
+        </div>
+      `;
+
+            $('#memSearch').oninput = e => { memberFilter.q = e.target.value; renderMembers(); };
+            $('#memStatus').onchange = e => { memberFilter.status = e.target.value; renderMembers(); };
+
+            $('#viewRoot').querySelectorAll('[data-member-view]').forEach(btn => {
+                btn.onclick = () => openMemberDlg(btn.dataset.memberView);
+            });
+            $('#viewRoot').querySelectorAll('[data-member-lock]').forEach(btn => {
+                btn.onclick = () => toggleLockMember(btn.dataset.memberLock);
+            });
+            $('#viewRoot').querySelectorAll('[data-member-del]').forEach(btn => {
+                btn.onclick = () => deleteMember(btn.dataset.memberDel);
+            });
+        }
+
+        function openMemberDlg(id) {
+            const m = membersCache.find(x => x.id === id);
+            if (!m) return;
+            const dlg = $('#memberDlg');
+            dlg.innerHTML = `
+        <div class="dlg-head">
+          <h3>Chi tiết thành viên</h3>
+          <button type="button" class="dlg-close" onclick="this.closest('dialog').close()">✕</button>
+        </div>
+        <div style="display:grid;gap:12px">
+          <div class="field"><label>Họ tên</label><input readonly value="${esc(m.name || '—')}"></div>
+          <div class="field"><label>Email</label><input readonly value="${esc(m.email || '—')}"></div>
+          <div class="field"><label>Số điện thoại</label><input readonly value="${esc(m.phone || '—')}"></div>
+          <div class="field"><label>Địa chỉ mặc định</label><textarea readonly>${esc(m.defaultAddress || '—')}</textarea></div>
+          <div class="field"><label>UID</label><input readonly value="${esc(m.id)}"></div>
+          <div class="field"><label>Ngày tham gia</label><input readonly value="${m.createdAt ? m.createdAt.toLocaleString('vi-VN') : '—'}"></div>
+          <div class="field"><label>Trạng thái</label><input readonly value="${m.locked ? 'Đã khóa' : 'Đang hoạt động'}"></div>
+        </div>
+      `;
+            dlg.showModal();
+        }
+
+        async function toggleLockMember(id) {
+            const m = membersCache.find(x => x.id === id);
+            if (!m) return;
+            const action = m.locked ? 'mở khóa' : 'khóa';
+            if (!confirm(`Bạn có chắc muốn ${action} thành viên "${m.name || m.email}"?`)) return;
+            try {
+                await updateDoc(doc(db, 'users', id), {
+                    locked: !m.locked,
+                    updatedAt: serverTimestamp()
+                });
+                m.locked = !m.locked;
+                renderMembers();
+                toast(`Đã ${action} thành viên`);
+            } catch (err) {
+                toast('Lỗi: ' + viError(err.code));
+            }
+        }
+
+        async function deleteMember(id) {
+            const m = membersCache.find(x => x.id === id);
+            if (!m) return;
+            if (!confirm(`XÓA VĨNH VIỄN thành viên "${m.name || m.email}"?\n\nHành động này không thể hoàn tác!`)) return;
+            try {
+                await deleteDoc(doc(db, 'users', id));
+                membersCache = membersCache.filter(x => x.id !== id);
+                renderMembers();
+                toast('Đã xóa thành viên');
+            } catch (err) {
+                toast('Lỗi: ' + viError(err.code));
+            }
+        }
+
+        /* ============================================================
+           PRODUCTS
+           ============================================================ */
+        function renderProducts() {
+            setPageTitle('Quản lý sản phẩm', 'Thêm, sửa, xóa sản phẩm');
+            const filtered = productsCache.filter(p => {
+                const q = productFilter.q.trim().toLowerCase();
+                const matchQ = !q || (p.name + ' ' + (p.desc || '')).toLowerCase().includes(q);
+                const matchCat = productFilter.cat === 'all' || p.categoryId === productFilter.cat;
+                return matchQ && matchCat;
+            });
+
+            $('#viewRoot').innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Danh sách sản phẩm</h2>
+              <div class="sub">${filtered.length} / ${productsCache.length} sản phẩm</div>
+            </div>
+            <button type="button" class="gold" id="btnAddProduct">+ Thêm sản phẩm</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-search">
+              <span>🔍</span>
+              <input type="search" id="prodSearch" placeholder="Tìm theo tên, mô tả..." value="${esc(productFilter.q)}">
+            </div>
+            <select class="filter-select" id="prodCatFilter">
+              <option value="all" ${productFilter.cat === 'all' ? 'selected' : ''}>Tất cả danh mục</option>
+              ${categoriesCache.map(c => `<option value="${esc(c.id)}" ${productFilter.cat === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+            </select>
+          </div>
+
+          ${filtered.length ? `
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Kho</th><th>Trạng thái</th><th></th></tr></thead>
+                <tbody>
+                  ${filtered.map(p => `
+                    <tr>
+                      <td>
+                        <div class="cell-flex">
+                          <span class="thumb">${media(p.img || p.icon, p.icon)}</span>
+                          <div>
+                            <b>${esc(p.name)}</b>
+                            <small>${esc((p.desc || '').slice(0, 60))}${(p.desc || '').length > 60 ? '…' : ''}</small>
+                          </div>
+                        </div>
+                      </td>
+                      <td>${esc(p.catName || getCatName(p.categoryId) || '—')}</td>
+                      <td>
+                        <b>${money(p.price)}</b>
+                        ${p.old > p.price ? `<br><small style="text-decoration:line-through;color:var(--mut)">${money(p.old)}</small>` : ''}
+                      </td>
+                      <td>${p.stock ?? '∞'}</td>
+                      <td><span class="badge ${p.active === false ? 'warn' : 'ok'}">${p.active === false ? 'Ẩn' : 'Đang bán'}</span></td>
+                      <td>
+                        <div class="tbl-actions">
+                          <button type="button" data-prod-edit="${p.id}">Sửa</button>
+                          <button type="button" class="danger" data-prod-del="${p.id}">Xóa</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty"><span class="ico">📦</span><b>Chưa có sản phẩm</b><p>Bấm "Thêm sản phẩm" để bắt đầu.</p></div>`}
+        </div>
+      `;
+
+            $('#btnAddProduct').onclick = () => openProductDlg(null);
+            $('#prodSearch').oninput = e => { productFilter.q = e.target.value; renderProducts(); };
+            $('#prodCatFilter').onchange = e => { productFilter.cat = e.target.value; renderProducts(); };
+
+            $('#viewRoot').querySelectorAll('[data-prod-edit]').forEach(btn => {
+                btn.onclick = () => openProductDlg(btn.dataset.prodEdit);
+            });
+            $('#viewRoot').querySelectorAll('[data-prod-del]').forEach(btn => {
+                btn.onclick = () => deleteProduct(btn.dataset.prodDel);
+            });
+        }
+
+        function getCatName(id) {
+            return categoriesCache.find(c => c.id === id)?.name || '';
+        }
+
+        function openProductDlg(id) {
+            const p = id ? productsCache.find(x => x.id === id) : null;
+            const isEdit = !!p;
+            const dlg = $('#productDlg');
+            dlg.innerHTML = `
+        <div class="dlg-head">
+          <h3>${isEdit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h3>
+          <button type="button" class="dlg-close" onclick="this.closest('dialog').close()">✕</button>
+        </div>
+        <form id="prodForm">
+          <div class="field">
+            <label>Tên sản phẩm *</label>
+            <input required id="pfName" value="${esc(p?.name || '')}" placeholder="Chrono X1 Automatic">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Danh mục *</label>
+              <select required id="pfCat">
+                <option value="">— Chọn danh mục —</option>
+                ${categoriesCache.map(c => `<option value="${esc(c.id)}" ${p?.categoryId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>Trạng thái</label>
+              <select id="pfActive">
+                <option value="true" ${p?.active !== false ? 'selected' : ''}>Đang bán</option>
+                <option value="false" ${p?.active === false ? 'selected' : ''}>Ẩn</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Giá bán * (VNĐ)</label>
+              <input required type="number" id="pfPrice" value="${p?.price || 0}" min="0">
+            </div>
+            <div class="field">
+              <label>Giá gốc (VNĐ)</label>
+              <input type="number" id="pfOld" value="${p?.old || 0}" min="0">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Tồn kho</label>
+              <input type="number" id="pfStock" value="${p?.stock ?? 100}" min="0">
+            </div>
+            <div class="field">
+              <label>Icon (emoji)</label>
+              <input id="pfIcon" value="${esc(p?.icon || '📦')}" placeholder="⌚">
+            </div>
+          </div>
+          <div class="field">
+            <label>URL ảnh chính</label>
+            <input id="pfImg" value="${esc(p?.img || '')}" placeholder="https://...">
+            <small style="font-size:.72rem;color:var(--mut);display:block;margin-top:4px">Hoặc upload ảnh bên dưới</small>
+            <input type="file" id="pfFile" accept="image/*" style="margin-top:8px">
+          </div>
+          <div class="field">
+            <label>Mô tả ngắn</label>
+            <input id="pfDesc" value="${esc(p?.desc || '')}" placeholder="Mô tả ngắn gọn">
+          </div>
+          <div class="field">
+            <label>Chi tiết</label>
+            <textarea id="pfDetails" placeholder="Mô tả chi tiết sản phẩm...">${esc(p?.details || '')}</textarea>
+          </div>
+          <div class="field">
+            <label>Thông số (mỗi dòng 1 mục)</label>
+            <textarea id="pfSpecs" placeholder="Mặt 40mm · Chống nước 10 ATM&#10;Kính Sapphire">${esc((p?.specs || []).join('\n'))}</textarea>
+          </div>
+          <div class="dlg-actions">
+            <button type="button" onclick="this.closest('dialog').close()">Hủy</button>
+            <button type="submit" class="pri" id="pfSave">${isEdit ? 'Lưu thay đổi' : 'Thêm sản phẩm'}</button>
+          </div>
+        </form>
+      `;
+
+            dlg.querySelector('#pfFile').onchange = async e => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                if (!/^image\//.test(file.type)) return toast('Chỉ chấp nhận file ảnh');
+                if (file.size > 5 * 1024 * 1024) return toast('Ảnh tối đa 5MB');
+                try {
+                    toast('Đang upload ảnh...');
+                    const storageRef = ref(storage, `products/${Date.now()}_${file.name}`);
+                    await uploadBytes(storageRef, file);
+                    const url = await getDownloadURL(storageRef);
+                    dlg.querySelector('#pfImg').value = url;
+                    toast('Upload thành công');
+                } catch (err) {
+                    toast('Lỗi upload: ' + viError(err.code));
+                }
+            };
+
+            dlg.querySelector('#prodForm').onsubmit = async e => {
+                e.preventDefault();
+                const btn = dlg.querySelector('#pfSave');
+                btn.disabled = true; btn.textContent = 'Đang lưu...';
+
+                const data = {
+                    name: dlg.querySelector('#pfName').value.trim(),
+                    categoryId: dlg.querySelector('#pfCat').value,
+                    price: Number(dlg.querySelector('#pfPrice').value) || 0,
+                    old: Number(dlg.querySelector('#pfOld').value) || 0,
+                    stock: Number(dlg.querySelector('#pfStock').value) || 0,
+                    icon: dlg.querySelector('#pfIcon').value.trim() || '📦',
+                    img: dlg.querySelector('#pfImg').value.trim(),
+                    desc: dlg.querySelector('#pfDesc').value.trim(),
+                    details: dlg.querySelector('#pfDetails').value.trim(),
+                    specs: dlg.querySelector('#pfSpecs').value.split('\n').map(s => s.trim()).filter(Boolean),
+                    active: dlg.querySelector('#pfActive').value === 'true',
+                    updatedAt: serverTimestamp()
+                };
+                data.catName = getCatName(data.categoryId);
+
+                try {
+                    if (isEdit) {
+                        await updateDoc(doc(db, 'products', id), data);
+                        toast('Đã cập nhật sản phẩm');
+                    } else {
+                        data.createdAt = serverTimestamp();
+                        data.sold = 0;
+                        await addDoc(collection(db, 'products'), data);
+                        toast('Đã thêm sản phẩm');
+                    }
+                    await loadAllData();
+                    renderProducts();
+                    dlg.close();
+                } catch (err) {
+                    toast('Lỗi: ' + viError(err.code));
+                } finally {
+                    btn.disabled = false; btn.textContent = isEdit ? 'Lưu thay đổi' : 'Thêm sản phẩm';
+                }
+            };
+
+            dlg.showModal();
+        }
+
+        async function deleteProduct(id) {
+            const p = productsCache.find(x => x.id === id);
+            if (!p) return;
+            if (!confirm(`Xóa sản phẩm "${p.name}"?\n\nHành động không thể hoàn tác!`)) return;
+            try {
+                await deleteDoc(doc(db, 'products', id));
+                productsCache = productsCache.filter(x => x.id !== id);
+                renderProducts();
+                toast('Đã xóa sản phẩm');
+            } catch (err) {
+                toast('Lỗi: ' + viError(err.code));
+            }
+        }
+
+        /* ============================================================
+           CATEGORIES
+           ============================================================ */
+        function renderCategories() {
+            setPageTitle('Quản lý danh mục', 'Thêm, sửa, xóa danh mục');
+            $('#viewRoot').innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Danh mục sản phẩm</h2>
+              <div class="sub">${categoriesCache.length} danh mục</div>
+            </div>
+            <button type="button" class="gold" id="btnAddCat">+ Thêm danh mục</button>
+          </div>
+          ${categoriesCache.length ? `
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Tên</th><th>Mô tả</th><th>Sản phẩm</th><th></th></tr></thead>
+                <tbody>
+                  ${categoriesCache.map(c => {
+                const count = productsCache.filter(p => p.categoryId === c.id).length;
+                return `
+                      <tr>
+                        <td><div class="cell-flex"><span class="thumb" style="font-size:22px">${esc(c.icon || '📂')}</span><b>${esc(c.name)}</b></div></td>
+                        <td>${esc((c.desc || '').slice(0, 70))}${(c.desc || '').length > 70 ? '…' : ''}</td>
+                        <td>${count}</td>
+                        <td>
+                          <div class="tbl-actions">
+                            <button type="button" data-cat-edit="${c.id}">Sửa</button>
+                            <button type="button" class="danger" data-cat-del="${c.id}">Xóa</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+            }).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty"><span class="ico">📂</span><b>Chưa có danh mục</b><p>Bấm "Thêm danh mục" để bắt đầu.</p></div>`}
+        </div>
+      `;
+
+            $('#btnAddCat').onclick = () => openCategoryDlg(null);
+            $('#viewRoot').querySelectorAll('[data-cat-edit]').forEach(btn => {
+                btn.onclick = () => openCategoryDlg(btn.dataset.catEdit);
+            });
+            $('#viewRoot').querySelectorAll('[data-cat-del]').forEach(btn => {
+                btn.onclick = () => deleteCategory(btn.dataset.catDel);
+            });
+        }
+
+        function openCategoryDlg(id) {
+            const c = id ? categoriesCache.find(x => x.id === id) : null;
+            const isEdit = !!c;
+            const dlg = $('#categoryDlg');
+            dlg.innerHTML = `
+        <div class="dlg-head">
+          <h3>${isEdit ? 'Sửa danh mục' : 'Thêm danh mục'}</h3>
+          <button type="button" class="dlg-close" onclick="this.closest('dialog').close()">✕</button>
+        </div>
+        <form id="catForm">
+          <div class="field">
+            <label>Tên danh mục *</label>
+            <input required id="cfName" value="${esc(c?.name || '')}" placeholder="Đồng hồ & Trang sức">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label>Icon (emoji)</label>
+              <input id="cfIcon" value="${esc(c?.icon || '📂')}" placeholder="⌚">
+            </div>
+            <div class="field">
+              <label>Thứ tự</label>
+              <input type="number" id="cfOrder" value="${c?.order || 0}" min="0">
+            </div>
+          </div>
+          <div class="field">
+            <label>Mô tả</label>
+            <textarea id="cfDesc" placeholder="Mô tả danh mục...">${esc(c?.desc || '')}</textarea>
+          </div>
+          <div class="dlg-actions">
+            <button type="button" onclick="this.closest('dialog').close()">Hủy</button>
+            <button type="submit" class="pri">${isEdit ? 'Lưu thay đổi' : 'Thêm danh mục'}</button>
+          </div>
+        </form>
+      `;
+            dlg.querySelector('#catForm').onsubmit = async e => {
+                e.preventDefault();
+                const data = {
+                    name: dlg.querySelector('#cfName').value.trim(),
+                    icon: dlg.querySelector('#cfIcon').value.trim() || '📂',
+                    desc: dlg.querySelector('#cfDesc').value.trim(),
+                    order: Number(dlg.querySelector('#cfOrder').value) || 0,
+                    updatedAt: serverTimestamp()
+                };
+                try {
+                    if (isEdit) {
+                        await updateDoc(doc(db, 'categories', id), data);
+                        toast('Đã cập nhật danh mục');
+                    } else {
+                        data.createdAt = serverTimestamp();
+                        await addDoc(collection(db, 'categories'), data);
+                        toast('Đã thêm danh mục');
+                    }
+                    await loadAllData();
+                    renderCategories();
+                    dlg.close();
+                } catch (err) {
+                    toast('Lỗi: ' + viError(err.code));
+                }
+            };
+            dlg.showModal();
+        }
+
+        async function deleteCategory(id) {
+            const c = categoriesCache.find(x => x.id === id);
+            if (!c) return;
+            const count = productsCache.filter(p => p.categoryId === id).length;
+            if (count > 0) {
+                if (!confirm(`Danh mục "${c.name}" đang có ${count} sản phẩm.\n\nVẫn xóa? (Sản phẩm sẽ không bị xóa, chỉ mất liên kết danh mục)`)) return;
+            } else {
+                if (!confirm(`Xóa danh mục "${c.name}"?`)) return;
+            }
+            try {
+                await deleteDoc(doc(db, 'categories', id));
+                categoriesCache = categoriesCache.filter(x => x.id !== id);
+                renderCategories();
+                toast('Đã xóa danh mục');
+            } catch (err) {
+                toast('Lỗi: ' + viError(err.code));
+            }
+        }
+
+        /* ============================================================
+           ORDERS
+           ============================================================ */
+        function renderOrders() {
+            setPageTitle('Quản lý đơn hàng', 'Xem và cập nhật trạng thái đơn hàng');
+            const filtered = ordersCache.filter(o => {
+                const q = orderFilter.q.trim().toLowerCase();
+                const matchQ = !q || (o.code + ' ' + (o.customer?.name || '') + ' ' + (o.customer?.phone || '')).toLowerCase().includes(q);
+                const matchStatus = orderFilter.status === 'all' || (o.status || 'pending') === orderFilter.status;
+                return matchQ && matchStatus;
+            });
+
+            $('#viewRoot').innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Danh sách đơn hàng</h2>
+              <div class="sub">${filtered.length} / ${ordersCache.length} đơn</div>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-search">
+              <span>🔍</span>
+              <input type="search" id="ordSearch" placeholder="Tìm theo mã đơn, khách hàng, SĐT..." value="${esc(orderFilter.q)}">
+            </div>
+            <select class="filter-select" id="ordStatus">
+              <option value="all" ${orderFilter.status === 'all' ? 'selected' : ''}>Tất cả trạng thái</option>
+              <option value="pending" ${orderFilter.status === 'pending' ? 'selected' : ''}>Đang xử lý</option>
+              <option value="shipping" ${orderFilter.status === 'shipping' ? 'selected' : ''}>Đang giao</option>
+              <option value="done" ${orderFilter.status === 'done' ? 'selected' : ''}>Hoàn thành</option>
+              <option value="cancel" ${orderFilter.status === 'cancel' ? 'selected' : ''}>Đã hủy</option>
+            </select>
+          </div>
+
+          ${filtered.length ? `
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày</th><th></th></tr></thead>
+                <tbody>
+                  ${filtered.map(o => `
+                    <tr>
+                      <td><b>#${esc(o.code || o.id)}</b></td>
+                      <td>
+                        <div><b>${esc(o.customer?.name || o.userName || '—')}</b></div>
+                        <small style="color:var(--mut)">${esc(o.customer?.phone || '')}</small>
+                      </td>
+                      <td>${(o.items || []).length} SP</td>
+                      <td><b>${money(o.total)}</b></td>
+                      <td><span class="badge ${o.status === 'done' ? 'ok' : o.status === 'cancel' ? 'warn' : o.status === 'shipping' ? 'info' : ''}">${statusText(o.status)}</span></td>
+                      <td>${o.createdAt ? o.createdAt.toLocaleString('vi-VN') : '—'}</td>
+                      <td>
+                        <div class="tbl-actions">
+                          <button type="button" data-ord-view="${o.id}">Chi tiết</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<div class="empty"><span class="ico">🛒</span><b>Chưa có đơn hàng</b><p>Đơn hàng mới sẽ xuất hiện ở đây.</p></div>`}
+        </div>
+      `;
+
+            $('#ordSearch').oninput = e => { orderFilter.q = e.target.value; renderOrders(); };
+            $('#ordStatus').onchange = e => { orderFilter.status = e.target.value; renderOrders(); };
+
+            $('#viewRoot').querySelectorAll('[data-ord-view]').forEach(btn => {
+                btn.onclick = () => openOrderDlg(btn.dataset.ordView);
+            });
+        }
+
+        function openOrderDlg(id) {
+            const o = ordersCache.find(x => x.id === id);
+            if (!o) return;
+            const dlg = $('#orderDlg');
+            dlg.innerHTML = `
+        <div class="dlg-head">
+          <h3>Đơn hàng #${esc(o.code || o.id)}</h3>
+          <button type="button" class="dlg-close" onclick="this.closest('dialog').close()">✕</button>
+        </div>
+
+        <div style="display:grid;gap:14px">
+          <div>
+            <h4 style="font-size:.86rem;font-weight:700;margin-bottom:8px">Khách hàng</h4>
+            <div style="background:#FAF9F6;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:.84rem;line-height:1.6">
+              <div><b>${esc(o.customer?.name || o.userName || '—')}</b></div>
+              <div>${esc(o.customer?.phone || '—')}</div>
+              <div>${esc(o.customer?.address || '—')}</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size:.86rem;font-weight:700;margin-bottom:8px">Sản phẩm (${(o.items || []).length})</h4>
+            <div style="background:#FAF9F6;border:1px solid var(--bd);border-radius:10px;padding:8px 14px;max-height:200px;overflow-y:auto">
+              ${(o.items || []).map(it => `
+                <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F1EFEA">
+                  <span class="thumb" style="width:36px;height:36px;font-size:16px">${media(it.img || it.icon, it.icon)}</span>
+                  <div style="flex:1;min-width:0">
+                    <b style="font-size:.82rem;display:block">${esc(it.name)}</b>
+                    <small style="color:var(--mut);font-size:.74rem">SL: ${it.n} × ${money(it.price)}</small>
+                  </div>
+                  <b style="font-size:.82rem">${money(it.price * it.n)}</b>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="background:#FAF6EE;border:1px solid #E6D5B3;border-radius:10px;padding:12px 14px;font-size:.86rem">
+            <div style="display:flex;justify-content:space-between"><span>Tạm tính</span><span>${money(o.subtotal || o.total)}</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Phí vận chuyển</span><span>${o.shipping === 0 ? 'Miễn phí' : money(o.shipping || 0)}</span></div>
+            <div style="display:flex;justify-content:space-between;border-top:1px dashed #CBD5E1;padding-top:8px;margin-top:8px;font-weight:800"><span>Tổng thanh toán</span><span style="color:var(--ac2)">${money(o.total)}</span></div>
+          </div>
+
+          <div class="field">
+            <label>Phương thức thanh toán</label>
+            <input readonly value="${o.payment === 'qr' ? 'Chuyển khoản QR' : 'COD (tiền mặt)'}">
+          </div>
+
+          <div class="field">
+            <label>Cập nhật trạng thái</label>
+            <select id="odStatus">
+              <option value="pending" ${o.status === 'pending' || !o.status ? 'selected' : ''}>Đang xử lý</option>
+              <option value="shipping" ${o.status === 'shipping' ? 'selected' : ''}>Đang giao</option>
+              <option value="done" ${o.status === 'done' ? 'selected' : ''}>Hoàn thành</option>
+              <option value="cancel" ${o.status === 'cancel' ? 'selected' : ''}>Đã hủy</option>
+            </select>
+          </div>
+
+          <div class="dlg-actions">
+            <button type="button" onclick="this.closest('dialog').close()">Đóng</button>
+            <button type="button" class="pri" id="odSave">Lưu trạng thái</button>
+          </div>
+        </div>
+      `;
+
+            dlg.querySelector('#odSave').onclick = async () => {
+                const newStatus = dlg.querySelector('#odStatus').value;
+                try {
+                    await updateDoc(doc(db, 'orders', id), {
+                        status: newStatus,
+                        updatedAt: serverTimestamp()
+                    });
+                    o.status = newStatus;
+                    renderOrders();
+                    dlg.close();
+                    toast('Đã cập nhật trạng thái đơn hàng');
+                } catch (err) {
+                    toast('Lỗi: ' + viError(err.code));
+                }
+            };
+
+            dlg.showModal();
+        }
+
+        /* ============================================================
+           SETTINGS
+           ============================================================ */
+        function renderSettings() {
+            setPageTitle('Cài đặt', 'Cấu hình thanh toán & hệ thống');
+            $('#viewRoot').innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Thông tin thanh toán</h2>
+              <div class="sub">Hiển thị trên trang thanh toán QR</div>
+            </div>
+          </div>
+          <form id="setForm" style="max-width:560px">
+            <div class="field">
+              <label>Ngân hàng</label>
+              <input id="stBank" value="${esc(settingsCache.bank || 'MB Bank')}">
+            </div>
+            <div class="field">
+              <label>Số tài khoản</label>
+              <input id="stAccount" value="${esc(settingsCache.account || '8888 2026 9999')}">
+            </div>
+            <div class="field">
+              <label>Chủ tài khoản</label>
+              <input id="stHolder" value="${esc(settingsCache.holder || 'MALL STORE')}">
+            </div>
+            <div class="field">
+              <label>URL ảnh QR</label>
+              <input id="stQr" value="${esc(settingsCache.qrImage || 'images/vietqr.png')}">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Phí vận chuyển (VNĐ)</label>
+                <input type="number" id="stShip" value="${settingsCache.shipFee ?? 30000}">
+              </div>
+              <div class="field">
+                <label>Ngưỡng freeship (VNĐ)</label>
+                <input type="number" id="stFree" value="${settingsCache.freeShip ?? 5000000}">
+              </div>
+            </div>
+            <div class="dlg-actions">
+              <button type="submit" class="pri">Lưu cài đặt</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Thông tin hệ thống</h2>
+            </div>
+          </div>
+          <div style="display:grid;gap:8px;font-size:.86rem;line-height:1.6">
+            <div><b>Admin UID:</b> <code style="background:#F3F0E8;padding:2px 6px;border-radius:4px">${esc(currentUser?.uid || '—')}</code></div>
+            <div><b>Email:</b> ${esc(currentUser?.email || '—')}</div>
+            <div><b>Tổng thành viên:</b> ${membersCache.length}</div>
+            <div><b>Tổng sản phẩm:</b> ${productsCache.length}</div>
+            <div><b>Tổng danh mục:</b> ${categoriesCache.length}</div>
+            <div><b>Tổng đơn hàng:</b> ${ordersCache.length}</div>
+          </div>
+        </div>
+      `;
+
+            $('#setForm').onsubmit = async e => {
+                e.preventDefault();
+                const data = {
+                    bank: $('#stBank').value.trim(),
+                    account: $('#stAccount').value.trim(),
+                    holder: $('#stHolder').value.trim(),
+                    qrImage: $('#stQr').value.trim(),
+                    shipFee: Number($('#stShip').value) || 0,
+                    freeShip: Number($('#stFree').value) || 0,
+                    updatedAt: serverTimestamp()
+                };
+                try {
+                    await setDoc(doc(db, 'settings', 'config'), data, { merge: true });
+                    settingsCache = { ...settingsCache, ...data };
+                    toast('Đã lưu cài đặt');
+                } catch (err) {
+                    toast('Lỗi: ' + viError(err.code));
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>
